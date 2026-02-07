@@ -3,93 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeuroSuite Pro | 全维自我探索系统</title>
+    <title>MindMap Pro | 全维认知特质探索系统</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['"Noto Sans SC"', 'sans-serif'] },
-                    colors: {
-                        brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#3b82f6', 600: '#2563eb' },
-                        // 定义积极向上的淡雅色系
-                        mint: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e' }, // 健康/生长
-                        sun: { 50: '#fffbeb', 100: '#fef3c7', 500: '#f59e0b' },  // 活力/希望
-                        rose: { 50: '#fff1f2', 100: '#ffe4e6', 500: '#f43f5e' }, // 共情/情感
-                        sky: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9' },  // 理性/逻辑
-                        violet: { 50: '#f5f3ff', 100: '#ede9fe', 500: '#8b5cf6' } // 深度/灵性
-                    },
-                    boxShadow: {
-                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
-                        'glow': '0 0 15px rgba(59, 130, 246, 0.15)'
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* 核心：基于 rem 的响应式排版 + 动态行高防止重叠 */
+        /* --- 核心基础设置 --- */
         :root {
-            font-size: 16px; /* 默认基准 */
-            transition: font-size 0.3s ease;
+            --font-scale: 1;
+            --base-size: 16px;
         }
         body {
-            background-color: #f8fafc;
+            background-color: #fdfbf7; /* 晨曦白 */
             color: #334155;
-            /* 关键：使用无单位数值(unitless)确保行高随字体缩放 */
-            line-height: 1.8; 
-        }
-        
-        /* 玻璃拟态与色块 */
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-        }
-        
-        .bg-pattern {
-            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-            background-size: 24px 24px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: calc(var(--base-size) * var(--font-scale));
+            line-height: 1.8;
         }
 
-        /* 动画 */
-        .fade-in { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        /* --- 关键词高亮 --- */
+        .highlight-keyword {
+            font-weight: 700;
+            color: #0f766e; 
+            background-color: #ccfbf1; 
+            padding: 0.1em 0.3em;
+            border-radius: 0.25em;
+            margin: 0 0.1em;
+            border-bottom: 2px solid #5eead4;
+        }
+
+        /* --- 组件样式 --- */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
-        /* 进度条过渡 */
-        .progress-bar { transition: width 0.4s ease-out; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
 
-        /* 选项按钮动效 */
-        .option-btn { transition: all 0.2s; }
+        .progress-bar { transition: width 0.3s ease-out; }
+        
+        /* 选项按钮交互 */
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+            border: 1px solid #e2e8f0;
+        }
+        .option-btn:hover { background-color: #f8fafc; border-color: #cbd5e1; }
         .option-btn:active { transform: scale(0.98); }
         
-        /* 打印样式 */
+        /* 选中状态 */
+        .option-btn.selected {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            color: #1e40af;
+            font-weight: 700;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        /* 打印优化 */
         @media print {
             .no-print { display: none !important; }
             body { background: white; color: black; }
-            .page-break { page-break-before: always; }
+            .glass-card { border: 1px solid #ddd; box-shadow: none; }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-pattern">
+<body class="min-h-screen flex flex-col">
 
-    <nav class="sticky top-0 z-50 glass-panel border-b border-slate-200/60 shadow-sm">
+    <nav class="sticky top-0 z-50 glass-card border-b border-slate-200/60">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition" onclick="app.viewDashboard()">
                 <div class="w-10 h-10 bg-sky-100 rounded-xl flex items-center justify-center text-2xl shadow-inner border border-sky-200">
                     ✨
                 </div>
                 <div>
-                    <h1 class="font-bold text-lg text-slate-800 leading-tight">NeuroSuite <span class="text-brand-600">Pro</span></h1>
-                    <p class="text-xs text-slate-500 font-medium">全维自我探索系统 v5.0</p>
+                    <h1 class="font-bold text-lg text-slate-800 leading-tight">MindMap <span class="text-sky-600">Pro</span></h1>
+                    <p class="text-xs text-slate-500 font-medium">全维认知特质探索系统 v8.1</p>
                 </div>
             </div>
             
             <div class="flex items-center gap-2 bg-white/80 p-1.5 rounded-lg border border-slate-200 shadow-sm">
-                <button onclick="app.adjustFont(-1)" class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-100 text-slate-500 font-bold transition" title="缩小字体">A-</button>
+                <button onclick="app.adjustFont(-0.1)" class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-100 text-slate-500 font-bold transition" title="缩小字体">A-</button>
                 <div class="h-4 w-px bg-slate-300"></div>
-                <button onclick="app.adjustFont(1)" class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-100 text-slate-700 font-bold transition" title="放大字体">A+</button>
+                <button onclick="app.adjustFont(0.1)" class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-100 text-slate-700 font-bold transition" title="放大字体">A+</button>
             </div>
         </div>
     </nav>
@@ -98,147 +96,148 @@
         
         <div id="view-dashboard" class="fade-in space-y-10">
             
-            <header class="text-center space-y-4 py-8 bg-gradient-to-b from-white to-slate-50 rounded-3xl border border-slate-100 shadow-soft">
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 tracking-tight">探索您的内在认知宇宙</h2>
+            <header class="text-center space-y-4 py-10 bg-white rounded-3xl border border-slate-100 shadow-sm">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 tracking-tight">探索您独特的<span class="text-sky-600">思维光谱</span></h2>
                 <p class="text-slate-600 text-lg max-w-3xl mx-auto leading-relaxed">
-                    这是一个基于多面数据的自我发现旅程。通过五个维度的综合评估，我们将为您解析独特的认知图谱，提供科学的解释与温暖的支持。
+                    基于五大维度的深度探索。我们提供了“中立/不确定”选项，让评估结果更贴合您的真实、复杂的内心感受。
+                    <br><span class="text-sm text-slate-400 mt-2 block">请在安静、放松的环境下，凭直觉完成探索。</span>
                 </p>
             </header>
 
-            <section class="bg-white rounded-3xl shadow-soft border border-slate-100 overflow-hidden">
-                <div class="bg-brand-50/50 px-8 py-6 border-b border-brand-100 flex items-center gap-3">
-                    <span class="text-2xl">🧬</span>
-                    <h3 class="font-bold text-xl text-slate-800">第一步：建立个人画像</h3>
+            <section class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-slate-50 px-8 py-5 border-b border-slate-200 flex items-center gap-3">
+                    <span class="text-xl">🧬</span>
+                    <h3 class="font-bold text-lg text-slate-800">建立个性化参照系</h3>
                 </div>
                 <div class="p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="space-y-2">
                         <label class="block text-sm font-bold text-slate-600">年龄</label>
-                        <input type="number" id="pf-age" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none transition" placeholder="例如: 28">
+                        <input type="number" id="pf-age" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none" placeholder="例如: 28">
                     </div>
                     <div class="space-y-2">
                         <label class="block text-sm font-bold text-slate-600">性别</label>
-                        <select id="pf-gender" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                            <option value="female">女性</option>
+                        <select id="pf-gender" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                            <option value="female" selected>女性</option>
                             <option value="male">男性</option>
                             <option value="nonbinary">非二元/其他</option>
                         </select>
                     </div>
                     <div class="space-y-2">
-                        <label class="block text-sm font-bold text-slate-600">职业领域</label>
-                        <select id="pf-job" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                        <label class="block text-sm font-bold text-slate-600">职业/专业领域</label>
+                        <select id="pf-job" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                             <option value="tech">理工/技术/IT</option>
                             <option value="art">艺术/设计/创意</option>
                             <option value="humanity">教育/医疗/社工</option>
-                            <option value="biz">商业/管理/金融</option>
+                            <option value="biz">商业/金融/管理</option>
                             <option value="student">学生</option>
                             <option value="other">其他</option>
                         </select>
                     </div>
                     
                     <div class="space-y-2">
-                        <label class="block text-sm font-bold text-violet-700">🧠 感官敏感度</label>
-                        <select id="pf-sensory" class="w-full p-4 bg-violet-50 border border-violet-100 rounded-xl outline-none">
-                            <option value="low">舒适：环境通常不会困扰我</option>
-                            <option value="mid">敏感：对强光、噪音或特定质地敏感</option>
-                            <option value="high">过载：环境刺激常让我精疲力竭</option>
+                        <label class="block text-sm font-bold text-purple-600">🧠 感知敏感度</label>
+                        <select id="pf-sensory" class="w-full p-3 bg-purple-50 border border-purple-100 rounded-xl outline-none text-purple-900">
+                            <option value="low">舒适：环境通常不困扰我</option>
+                            <option value="mid">敏感：对强光/噪音/质地敏感</option>
+                            <option value="high">过载：环境刺激常致精疲力竭</option>
                         </select>
                     </div>
                     <div class="space-y-2">
-                        <label class="block text-sm font-bold text-sun-700">🔋 社交能量模式</label>
-                        <select id="pf-social" class="w-full p-4 bg-sun-50 border border-sun-100 rounded-xl outline-none">
+                        <label class="block text-sm font-bold text-orange-600">🔋 社交能量</label>
+                        <select id="pf-social" class="w-full p-3 bg-orange-50 border border-orange-100 rounded-xl outline-none text-orange-900">
                             <option value="charge">充电：社交让我更有活力</option>
-                            <option value="drain">耗能：社交后需要独处恢复</option>
-                            <option value="crash">耗竭：社交像是在表演，事后需极长恢复期</option>
+                            <option value="drain">耗能：社交后需独处恢复</option>
+                            <option value="crash">耗竭：社交像表演，恢复期长</option>
                         </select>
                     </div>
                     <div class="space-y-2">
-                        <label class="block text-sm font-bold text-mint-700">🧩 秩序与计划</label>
-                        <select id="pf-routine" class="w-full p-4 bg-mint-50 border border-mint-100 rounded-xl outline-none">
+                        <label class="block text-sm font-bold text-teal-600">🧩 秩序偏好</label>
+                        <select id="pf-routine" class="w-full p-3 bg-teal-50 border border-teal-100 rounded-xl outline-none text-teal-900">
                             <option value="flex">随性：喜欢变化和惊喜</option>
                             <option value="plan">计划：喜欢有条理的安排</option>
-                            <option value="rigid">秩序：突发变动会引发强烈焦虑</option>
+                            <option value="rigid">秩序：突发变动引发强烈焦虑</option>
                         </select>
                     </div>
                 </div>
             </section>
 
             <section>
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="text-2xl">📊</span>
-                    <h3 class="font-bold text-xl text-slate-800">第二步：完成认知量表矩阵</h3>
-                </div>
-                
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition border-t-4 border-brand-400 flex flex-col">
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 bg-brand-100 text-brand-700 text-xs font-bold rounded-full">核心特质</span>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-t-4 border-sky-400 flex flex-col">
+                        <div class="flex justify-between mb-4">
+                            <span class="px-3 py-1 bg-sky-100 text-sky-700 text-xs font-bold rounded-full">核心特质</span>
                             <span id="st-aq" class="text-xs font-bold text-slate-300">未完成</span>
                         </div>
                         <h4 class="text-xl font-bold text-slate-800 mb-2">AQ-50</h4>
                         <p class="text-sm text-slate-500 mb-6 flex-grow leading-relaxed">
-                            评估自闭症的五个核心维度：社交、注意切换、细节、沟通与想象。
+                            五维度评估：社交、注意切换、细节、沟通、想象。<br>
+                            <span class="text-xs text-sky-500">5级选项 (含中立)</span>
                         </p>
-                        <button onclick="app.startTest('aq')" class="w-full py-3 bg-brand-50 text-brand-700 font-bold rounded-xl hover:bg-brand-600 hover:text-white transition">开始测试 (50题)</button>
+                        <button onclick="app.startTest('aq')" class="w-full py-3 bg-sky-50 text-sky-700 font-bold rounded-xl hover:bg-sky-500 hover:text-white transition">开始探索 (50题)</button>
                     </div>
 
-                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition border-t-4 border-violet-400 flex flex-col">
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 bg-violet-100 text-violet-700 text-xs font-bold rounded-full">深度分析</span>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-t-4 border-purple-400 flex flex-col">
+                        <div class="flex justify-between mb-4">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-full">深度体验</span>
                             <span id="st-raads" class="text-xs font-bold text-slate-300">未完成</span>
                         </div>
                         <h4 class="text-xl font-bold text-slate-800 mb-2">RAADS-R</h4>
                         <p class="text-sm text-slate-500 mb-6 flex-grow leading-relaxed">
-                            针对成人的深度评估，包含感官体验、成年期特征及童年回溯。
+                            深入探索感官体验及童年回溯。<br>
+                            <span class="text-xs text-purple-500">5级选项 (含不确定)</span>
                         </p>
-                        <button onclick="app.startTest('raads')" class="w-full py-3 bg-violet-50 text-violet-700 font-bold rounded-xl hover:bg-violet-600 hover:text-white transition">开始测试 (80题)</button>
+                        <button onclick="app.startTest('raads')" class="w-full py-3 bg-purple-50 text-purple-700 font-bold rounded-xl hover:bg-purple-600 hover:text-white transition">开始探索 (80题)</button>
                     </div>
 
-                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition border-t-4 border-sun-400 flex flex-col">
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 bg-sun-100 text-sun-700 text-xs font-bold rounded-full">伪装掩饰</span>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-t-4 border-orange-400 flex flex-col">
+                        <div class="flex justify-between mb-4">
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 text-xs font-bold rounded-full">适应性伪装</span>
                             <span id="st-catq" class="text-xs font-bold text-slate-300">未完成</span>
                         </div>
                         <h4 class="text-xl font-bold text-slate-800 mb-2">CAT-Q</h4>
                         <p class="text-sm text-slate-500 mb-6 flex-grow leading-relaxed">
-                            衡量“社交伪装”的程度与代价。对识别女性/高功能AS至关重要。
+                            衡量“面具”背后的心理成本。<br>
+                            <span class="text-xs text-orange-500">5级选项 (简化版)</span>
                         </p>
-                        <button onclick="app.startTest('catq')" class="w-full py-3 bg-sun-50 text-sun-700 font-bold rounded-xl hover:bg-sun-500 hover:text-white transition">开始测试 (25题)</button>
+                        <button onclick="app.startTest('catq')" class="w-full py-3 bg-orange-50 text-orange-700 font-bold rounded-xl hover:bg-orange-500 hover:text-white transition">开始探索 (25题)</button>
                     </div>
 
-                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition border-t-4 border-rose-300 flex flex-col">
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 bg-rose-100 text-rose-700 text-xs font-bold rounded-full">共情力</span>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-t-4 border-pink-400 flex flex-col">
+                        <div class="flex justify-between mb-4">
+                            <span class="px-3 py-1 bg-pink-100 text-pink-700 text-xs font-bold rounded-full">共情偏好</span>
                             <span id="st-eq" class="text-xs font-bold text-slate-300">未完成</span>
                         </div>
                         <h4 class="text-xl font-bold text-slate-800 mb-2">EQ-40</h4>
                         <p class="text-sm text-slate-500 mb-6 flex-grow leading-relaxed">
-                            评估情绪识别与情感共鸣能力（Empathy Quotient）。
+                            评估情绪感知与共鸣模式。<br>
+                            <span class="text-xs text-pink-500">5级选项 (含中立)</span>
                         </p>
-                        <button onclick="app.startTest('eq')" class="w-full py-3 bg-rose-50 text-rose-700 font-bold rounded-xl hover:bg-rose-500 hover:text-white transition">开始测试 (40题)</button>
+                        <button onclick="app.startTest('eq')" class="w-full py-3 bg-pink-50 text-pink-700 font-bold rounded-xl hover:bg-pink-500 hover:text-white transition">开始探索 (40题)</button>
                     </div>
 
-                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition border-t-4 border-mint-300 flex flex-col">
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 bg-mint-100 text-mint-700 text-xs font-bold rounded-full">系统化</span>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border-t-4 border-teal-400 flex flex-col">
+                        <div class="flex justify-between mb-4">
+                            <span class="px-3 py-1 bg-teal-100 text-teal-700 text-xs font-bold rounded-full">系统化思维</span>
                             <span id="st-sq" class="text-xs font-bold text-slate-300">未完成</span>
                         </div>
                         <h4 class="text-xl font-bold text-slate-800 mb-2">SQ-40</h4>
                         <p class="text-sm text-slate-500 mb-6 flex-grow leading-relaxed">
-                            评估对规则、模式和逻辑系统的驱动力（Systemizing Quotient）。
+                            评估对规则、逻辑和结构的驱动力。<br>
+                            <span class="text-xs text-teal-500">5级选项 (含中立)</span>
                         </p>
-                        <button onclick="app.startTest('sq')" class="w-full py-3 bg-mint-50 text-mint-700 font-bold rounded-xl hover:bg-mint-500 hover:text-white transition">开始测试 (40题)</button>
+                        <button onclick="app.startTest('sq')" class="w-full py-3 bg-teal-50 text-teal-700 font-bold rounded-xl hover:bg-teal-500 hover:text-white transition">开始探索 (40题)</button>
                     </div>
 
                     <div class="bg-slate-800 p-6 rounded-2xl shadow-lg flex flex-col items-center justify-center text-center group relative overflow-hidden">
                         <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-slate-800 to-slate-900 z-0"></div>
-                        <div class="relative z-10">
-                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <div class="relative z-10 w-full h-full flex flex-col justify-center items-center">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mb-4 text-2xl animate-pulse">
                                 ✨
                             </div>
-                            <h4 class="text-xl font-bold text-white mb-2">生成深度分析报告</h4>
-                            <p class="text-sm text-slate-400 mb-6">综合多维数据进行交叉验证</p>
+                            <h4 class="text-xl font-bold text-white mb-2">生成特质图谱报告</h4>
+                            <p class="text-sm text-slate-400 mb-6">综合多维数据进行交叉解析</p>
                             <button id="btn-analyze" onclick="app.generateReport()" disabled class="w-full py-3 bg-white/10 text-slate-500 font-bold rounded-xl border border-white/10 backdrop-blur cursor-not-allowed transition group-hover:bg-white/20">
-                                请先完成所有测试
+                                等待完成...
                             </button>
                         </div>
                     </div>
@@ -246,31 +245,29 @@
             </section>
             
             <div class="text-center pb-8">
-                <button onclick="app.devFill()" class="text-xs text-slate-300 hover:text-slate-500 underline">开发者模式：一键填充数据</button>
+                <button onclick="app.devFill()" class="text-xs text-slate-300 hover:text-slate-500 underline transition">测试模式：切换典型画像 (轮次测试)</button>
             </div>
         </div>
 
         <div id="view-quiz" class="hidden fade-in max-w-3xl mx-auto pb-20">
-            <div class="bg-white rounded-3xl shadow-soft border border-slate-100 overflow-hidden min-h-[60vh] flex flex-col">
-                <div class="bg-white/90 backdrop-blur px-8 py-6 border-b border-slate-100 flex justify-between items-center sticky top-0 z-20">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden min-h-[60vh] flex flex-col">
+                <div class="bg-white/95 backdrop-blur px-8 py-6 border-b border-slate-100 flex justify-between items-center sticky top-0 z-20">
                     <div>
                         <h2 id="quiz-title" class="text-xl font-bold text-slate-800">Test</h2>
-                        <button onclick="app.viewDashboard()" class="text-sm text-brand-600 hover:text-brand-800 mt-1 flex items-center gap-1 font-medium">
+                        <button onclick="app.viewDashboard()" class="text-sm text-sky-600 hover:text-sky-800 mt-1 flex items-center gap-1 font-medium">
                             <span>←</span> 保存进度并返回
                         </button>
                     </div>
                     <div class="text-right">
-                        <div id="quiz-counter" class="text-2xl font-bold text-brand-600 font-mono">1/50</div>
+                        <div id="quiz-counter" class="text-2xl font-bold text-sky-600 font-mono">1/50</div>
                     </div>
                 </div>
-                
-                <div class="w-full h-2 bg-slate-50"><div id="quiz-progress" class="h-full bg-gradient-to-r from-mint-400 to-brand-400 progress-bar" style="width: 0%"></div></div>
+                <div class="w-full h-2 bg-slate-50"><div id="quiz-progress" class="h-full bg-gradient-to-r from-teal-400 to-sky-400 progress-bar" style="width: 0%"></div></div>
 
                 <div class="flex-grow p-6 md:p-12 flex flex-col justify-center items-center text-center">
-                    <h3 id="question-text" class="text-2xl md:text-3xl font-medium text-slate-800 leading-relaxed mb-6 max-w-2xl">Loading...</h3>
+                    <h3 id="question-text" class="text-2xl md:text-3xl font-medium text-slate-800 leading-relaxed mb-8 max-w-2xl">Loading...</h3>
                     
-                    <div id="question-guide" class="text-sm text-slate-500 mb-10 bg-slate-50 px-6 py-3 rounded-xl border border-slate-100 inline-block max-w-xl">
-                        </div>
+                    <div id="question-guide" class="text-sm text-slate-500 mb-10 bg-slate-50 px-6 py-3 rounded-xl border border-slate-100 inline-block max-w-xl"></div>
 
                     <div id="options-container" class="w-full max-w-xl grid gap-4"></div>
                     
@@ -278,119 +275,102 @@
                         <button onclick="app.prevQuestion()" id="btn-prev" class="px-6 py-3 rounded-xl border border-slate-200 text-slate-500 font-bold hover:bg-slate-50 transition disabled:opacity-0">
                             ← 上一题
                         </button>
-                        <button onclick="app.nextQuestion()" id="btn-next" class="px-6 py-3 rounded-xl bg-slate-800 text-white font-bold hover:bg-slate-700 transition shadow-lg opacity-0 pointer-events-none">
-                            下一题 →
-                        </button>
                     </div>
                 </div>
             </div>
         </div>
 
         <div id="view-report" class="hidden fade-in pb-20 max-w-5xl mx-auto">
-            <div class="bg-white rounded-[2.5rem] shadow-soft p-8 md:p-16 border border-slate-100">
-                
+            <div class="bg-white rounded-[2.5rem] shadow-sm p-8 md:p-16 border border-slate-100">
                 <div class="border-b border-slate-100 pb-10 mb-12 flex flex-col md:flex-row justify-between items-start gap-8">
                     <div>
-                        <div class="inline-block px-4 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-full mb-4 tracking-wider">机密报告</div>
-                        <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4 leading-tight">综合个体多样性的<br>深度分析报告</h2>
-                        <p class="text-slate-500 text-lg">基于多维心理量表与个人画像的交叉验证分析</p>
+                        <div class="inline-block px-4 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-full mb-4 tracking-wider">个性化分析报告</div>
+                        <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4 leading-tight">认知多样性<br>特质解析报告</h2>
+                        <p class="text-slate-500 text-lg">基于五维探索数据与个人背景的深度解读</p>
                     </div>
                     <div class="text-right hidden md:block opacity-60">
                         <div class="text-sm font-mono" id="report-date"></div>
-                        <div class="text-sm">NeuroSuite Pro v5.0</div>
+                        <div class="text-sm">MindMap Pro v8.1</div>
                     </div>
                 </div>
 
+                <section class="mb-16">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center text-2xl text-white">🧬</div>
+                        <h3 class="text-2xl font-bold text-slate-900">综合特质画像与生活建议</h3>
+                    </div>
+                    <div id="report-synthesis" class="prose prose-lg prose-slate max-w-none leading-loose text-slate-700 space-y-8"></div>
+                </section>
+                
                 <div class="bg-slate-50 rounded-3xl p-8 mb-16 border border-slate-200">
                     <h4 class="font-bold text-slate-400 text-xs uppercase tracking-widest mb-6 flex items-center gap-2">
-                        <span class="w-2 h-2 bg-slate-400 rounded-full"></span> 受评者个人画像
+                        <span class="w-2 h-2 bg-slate-400 rounded-full"></span> 探索者档案
                     </h4>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
                         <div><div class="text-xs text-slate-400 mb-1">基本信息</div><div id="rp-info" class="font-bold text-slate-700 text-lg">-</div></div>
                         <div><div class="text-xs text-slate-400 mb-1">职业背景</div><div id="rp-job" class="font-bold text-slate-700 text-lg">-</div></div>
-                        <div><div class="text-xs text-slate-400 mb-1">感官特征</div><div id="rp-sensory" class="font-bold text-slate-700 text-lg">-</div></div>
+                        <div><div class="text-xs text-slate-400 mb-1">感知特征</div><div id="rp-sensory" class="font-bold text-slate-700 text-lg">-</div></div>
                         <div><div class="text-xs text-slate-400 mb-1">社交模式</div><div id="rp-social" class="font-bold text-slate-700 text-lg">-</div></div>
                     </div>
                 </div>
 
-                <section class="mb-20">
-                    <div class="flex items-center gap-3 mb-8">
-                        <div class="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center text-2xl text-white">🧬</div>
-                        <h3 class="text-2xl font-bold text-slate-900">综合个人画像与深度建议</h3>
-                    </div>
-                    <div id="report-synthesis" class="prose prose-lg prose-slate max-w-none leading-loose text-slate-700 space-y-8">
-                        </div>
-                </section>
-                
                 <hr class="border-slate-100 my-16">
 
-                <section class="space-y-16">
+                <section class="space-y-12">
                     <div class="flex items-center gap-3 mb-10">
-                        <div class="w-12 h-12 bg-brand-100 rounded-2xl flex items-center justify-center text-2xl text-brand-600">📊</div>
-                        <h3 class="text-2xl font-bold text-slate-900">核心量表深度剖析</h3>
+                        <div class="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center text-2xl text-sky-600">📊</div>
+                        <h3 class="text-2xl font-bold text-slate-900">核心维度深度剖析</h3>
                     </div>
 
-                    <div class="border border-brand-100 rounded-3xl overflow-hidden shadow-sm">
-                        <div class="bg-brand-50/50 p-8 border-b border-brand-100 flex justify-between items-center">
-                            <div>
-                                <h4 class="text-2xl font-bold text-brand-900">AQ-50 谱系商数</h4>
-                                <p class="text-brand-700/80 mt-1 text-sm">维度：细节 · 注意力 · 沟通 · 想象 · 社交</p>
-                            </div>
-                            <div class="text-right">
-                                <div id="rp-score-aq" class="text-4xl font-bold text-brand-600">0</div>
-                                <div class="text-xs text-brand-400 font-bold">/ 50</div>
-                            </div>
+                    <div id="card-aq" class="border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                        <div class="bg-sky-50/50 p-8 border-b border-sky-100 flex justify-between items-center">
+                            <div><h4 class="text-2xl font-bold text-sky-900">AQ-50 谱系商数</h4><p class="text-sky-700/80 mt-1 text-sm">关注：细节 · 专注力 · 社交偏好</p></div>
+                            <div class="text-right"><div id="rp-score-aq" class="text-4xl font-bold text-sky-600">0</div><div class="text-xs text-sky-500 font-bold">参考阈值: 26</div></div>
                         </div>
                         <div id="rp-text-aq" class="p-8 md:p-12 text-slate-700 leading-loose space-y-6"></div>
                     </div>
 
-                    <div class="border border-violet-100 rounded-3xl overflow-hidden shadow-sm">
-                        <div class="bg-violet-50/50 p-8 border-b border-violet-100 flex justify-between items-center">
-                            <div>
-                                <h4 class="text-2xl font-bold text-violet-900">RAADS-R 评定</h4>
-                                <p class="text-violet-700/80 mt-1 text-sm">维度：感官体验 · 成人特质 · 童年回溯</p>
-                            </div>
-                            <div class="text-right">
-                                <div id="rp-score-raads" class="text-4xl font-bold text-violet-600">0</div>
-                                <div class="text-xs text-violet-400 font-bold">/ 240</div>
-                            </div>
+                    <div id="card-raads" class="border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                        <div class="bg-purple-50/50 p-8 border-b border-purple-100 flex justify-between items-center">
+                            <div><h4 class="text-2xl font-bold text-purple-900">RAADS-R 深度评估</h4><p class="text-purple-700/80 mt-1 text-sm">关注：感官体验 · 成长轨迹 · 内在世界</p></div>
+                            <div class="text-right"><div id="rp-score-raads" class="text-4xl font-bold text-purple-600">0</div><div class="text-xs text-purple-500 font-bold">参考阈值: 65</div></div>
                         </div>
                         <div id="rp-text-raads" class="p-8 md:p-12 text-slate-700 leading-loose space-y-6"></div>
                     </div>
 
-                    <div class="border border-sun-100 rounded-3xl overflow-hidden shadow-sm">
-                        <div class="bg-sun-50/50 p-8 border-b border-sun-100 flex justify-between items-center">
-                            <div>
-                                <h4 class="text-2xl font-bold text-sun-900">CAT-Q 社交伪装</h4>
-                                <p class="text-sun-700/80 mt-1 text-sm">维度：掩饰 · 同化 · 补偿策略</p>
-                            </div>
-                            <div class="text-right">
-                                <div id="rp-score-catq" class="text-4xl font-bold text-sun-600">0</div>
-                                <div class="text-xs text-sun-400 font-bold">/ 175</div>
-                            </div>
+                    <div id="card-catq" class="border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                        <div class="bg-orange-50/50 p-8 border-b border-orange-100 flex justify-between items-center">
+                            <div><h4 class="text-2xl font-bold text-orange-900">CAT-Q 适应性伪装</h4><p class="text-orange-700/80 mt-1 text-sm">关注：掩饰策略 · 融入成本 · 真实性</p></div>
+                            <div class="text-right"><div id="rp-score-catq" class="text-4xl font-bold text-orange-600">0</div><div class="text-xs text-orange-500 font-bold">参考阈值: 72</div></div>
                         </div>
                         <div id="rp-text-catq" class="p-8 md:p-12 text-slate-700 leading-loose space-y-6"></div>
                     </div>
 
-                    <div class="border border-rose-100 rounded-3xl overflow-hidden shadow-sm mb-8">
-                        <div class="bg-rose-50/50 p-6 border-b border-rose-100 flex justify-between items-center">
-                            <h4 class="text-xl font-bold text-rose-900">EQ-40 共情力</h4>
-                            <span id="rp-score-eq" class="text-2xl font-bold text-rose-600">0/80</span>
+                    <div class="space-y-12">
+                        <div id="card-eq" class="border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                            <div class="bg-pink-50/50 p-8 border-b border-pink-100 flex justify-between items-center">
+                                <div><h4 class="text-2xl font-bold text-pink-900">EQ-40 共情偏好</h4><p class="text-pink-700/80 mt-1 text-sm">关注：情绪感知 · 直觉共鸣</p></div>
+                                <div class="text-right"><div id="rp-score-eq" class="text-4xl font-bold text-pink-600">0</div><div class="text-xs text-pink-500 font-bold">总分: 80</div></div>
+                            </div>
+                            <div id="rp-text-eq" class="p-8 md:p-12 text-slate-700 leading-loose space-y-6"></div>
                         </div>
-                        <div id="rp-text-eq" class="p-6 md:p-8 text-slate-700 leading-loose text-sm space-y-4"></div>
-                    </div>
-                    <div class="border border-mint-100 rounded-3xl overflow-hidden shadow-sm">
-                        <div class="bg-mint-50/50 p-6 border-b border-mint-100 flex justify-between items-center">
-                            <h4 class="text-xl font-bold text-mint-900">SQ-40 系统化</h4>
-                            <span id="rp-score-sq" class="text-2xl font-bold text-mint-600">0/80</span>
+                        <div id="card-sq" class="border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+                            <div class="bg-teal-50/50 p-8 border-b border-teal-100 flex justify-between items-center">
+                                <div><h4 class="text-2xl font-bold text-teal-900">SQ-40 系统化思维</h4><p class="text-teal-700/80 mt-1 text-sm">关注：逻辑 · 结构 · 规律分析</p></div>
+                                <div class="text-right"><div id="rp-score-sq" class="text-4xl font-bold text-teal-600">0</div><div class="text-xs text-teal-500 font-bold">总分: 80</div></div>
+                            </div>
+                            <div id="rp-text-sq" class="p-8 md:p-12 text-slate-700 leading-loose space-y-6"></div>
                         </div>
-                        <div id="rp-text-sq" class="p-6 md:p-8 text-slate-700 leading-loose text-sm space-y-4"></div>
                     </div>
                 </section>
 
                 <div class="mt-20 text-center space-x-6 no-print">
-                    <button onclick="window.print()" class="px-8 py-4 bg-slate-800 text-white font-bold rounded-xl hover:bg-slate-700 shadow-lg transition">打印完整报告</button>
+                    <button onclick="window.print()" class="px-8 py-4 bg-slate-800 text-white font-bold rounded-xl hover:bg-slate-700 shadow-lg transition">打印探索报告</button>
                     <button onclick="location.reload()" class="px-8 py-4 bg-white border border-slate-200 text-slate-500 font-bold rounded-xl hover:bg-slate-50 transition">重新开始</button>
+                </div>
+                
+                <div class="mt-10 p-4 bg-slate-50 rounded-xl text-center text-xs text-slate-400">
+                    *本报告结果仅用于自我探索和了解个人特质，不具备任何医学诊断效力。如果您感到困扰，建议咨询专业心理咨询师。
                 </div>
             </div>
         </div>
@@ -398,36 +378,35 @@
 
     <script>
         // ================= 数据层：完整235题题库 =================
-        // r:1 表示反向计分 (对于AQ/EQ/SQ: 不同意得分。对于RAADS: NT特征)
         const db = {
             aq: {
-                title: "AQ-50 自闭症谱系商数",
+                title: "AQ-50 谱系商数",
                 questions: [
-                    {t:"1. 我更喜欢通过一种特定的方式做事，而不是变通。", r:0}, {t:"2. 我通常更关注整体画面，而不是小细节。", r:1}, {t:"3. 我经常注意到细微的声音，而别人似乎听不到。", r:0}, {t:"4. 我可以很容易地同时做几件事。", r:1}, {t:"5. 如果是电话聊天，我就不知道该什么时候说话。", r:0}, {t:"6. 我喜欢做那些需要把信息归类的事情（如数据库、分类等）。", r:0}, {t:"7. 我不擅长通过别人的表情来猜测他们的情绪。", r:0}, {t:"8. 我能够很快地发现拼写错误。", r:0}, {t:"9. 我对那些我随便想出来的东西也能说得头头是道。", r:1}, {t:"10. 我能够很容易地看穿别人的意图。", r:1}, {t:"11. 我不觉得社交场合让我感到不舒服。", r:1}, {t:"12. 我倾向于注意到别人没有注意到的细节。", r:0}, {t:"13. 我更喜欢和非虚构类（纪实）的东西打交道，而不是虚构小说。", r:0}, {t:"14. 我发现讲故事很困难。", r:0}, {t:"15. 我很容易被别人甚至是被我自己的想象所吸引。", r:1}, {t:"16. 当我全神贯注做某件事时，如果被人打断，我会非常烦躁。", r:0}, {t:"17. 我喜欢和别人聊家常。", r:1}, {t:"18. 当我说话时，别人并不总是能插上话。", r:0}, {t:"19. 我对数字很着迷。", r:0}, {t:"20. 当我读故事的时候，我很难想象出人物长什么样。", r:0}, {t:"21. 我不怎么喜欢读小说。", r:0}, {t:"22. 我很难交到新朋友。", r:0}, {t:"23. 我总是注意到图案或事物排列的规律。", r:0}, {t:"24. 我更愿意去剧院或博物馆，而不是去参加聚会。", r:0}, {t:"25. 即使我的日常生活被打乱，我也不会感到烦躁。", r:1}, {t:"26. 我经常不知道如何让对话继续下去。", r:0}, {t:"27. 跟我聊天的时候，如果不让我插嘴，我会觉得很难受。", r:1}, {t:"28. 我通常更关注大局，而不是细节。", r:1}, {t:"29. 我不擅长记住电话号码。", r:1}, {t:"30. 哪怕是环境或人的外观发生一点小变化，我通常也能注意到。", r:0}, {t:"31. 如果有人在谈话中感到无聊，我能觉察出来。", r:1}, {t:"32. 我发现做多任务处理很容易。", r:1}, {t:"33. 如果是电话聊天，我不确定什么时候该轮到我说话。", r:0}, {t:"34. 我喜欢做那些即兴发挥的事情。", r:1}, {t:"35. 我经常是最后一个听懂笑话的人。", r:0}, {t:"36. 通过别人的表情知道他们在想什么或感觉什么，对我来说很容易。", r:1}, {t:"37. 如果被打断了，我能很快回到刚才做的事情上。", r:1}, {t:"38. 我擅长闲聊（small talk）。", r:1}, {t:"39. 别人经常告诉我，我老是在重复同样的话。", r:0}, {t:"40. 还是孩子的时候，我喜欢和其他孩子一起玩角色扮演游戏。", r:1}, {t:"41. 我喜欢收集特定类别的信息（如车型、鸟类、植物等）。", r:0}, {t:"42. 哪怕是想某样东西是什么样（视觉化），对我来说也很难。", r:0}, {t:"43. 我喜欢周密地计划我参与的任何活动。", r:0}, {t:"44. 我喜欢社交场合。", r:1}, {t:"45. 我发现弄清楚别人的意图很困难。", r:0}, {t:"46. 新的环境让我感到焦虑。", r:0}, {t:"47. 我喜欢认识新朋友。", r:1}, {t:"48. 我是一个很懂社交礼仪的人。", r:1}, {t:"49. 我不擅长记住别人的生日。", r:1}, {t:"50. 这里的这个游戏很容易玩（即角色扮演或想象游戏）。", r:1}
+                    {t:"1. 我更<span class='highlight-keyword'>喜欢</span>通过一种特定的方式做事，而不是变通。", r:0}, {t:"2. 我通常更<span class='highlight-keyword'>关注</span>整体画面，而不是小细节。", r:1}, {t:"3. 我经常<span class='highlight-keyword'>注意到</span>细微的声音，而别人似乎听不到。", r:0}, {t:"4. 我<span class='highlight-keyword'>可以</span>很容易地同时做几件事。", r:1}, {t:"5. 如果是电话聊天，我就<span class='highlight-keyword'>不知道</span>该什么时候说话。", r:0}, {t:"6. 我<span class='highlight-keyword'>喜欢</span>做那些需要把信息归类的事情。", r:0}, {t:"7. 我<span class='highlight-keyword'>不擅长</span>通过别人的表情来猜测他们的情绪。", r:0}, {t:"8. 我<span class='highlight-keyword'>能够</span>很快地发现拼写错误。", r:0}, {t:"9. 我对那些我随便想出来的东西也能<span class='highlight-keyword'>说得头头是道</span>。", r:1}, {t:"10. 我<span class='highlight-keyword'>能够</span>很容易地看穿别人的意图。", r:1}, {t:"11. 我<span class='highlight-keyword'>不觉得</span>社交场合让我感到不舒服。", r:1}, {t:"12. 我<span class='highlight-keyword'>倾向于</span>注意到别人没有注意到的细节。", r:0}, {t:"13. 我<span class='highlight-keyword'>更喜欢</span>和非虚构类（纪实）的东西打交道，而不是虚构小说。", r:0}, {t:"14. 我发现讲故事<span class='highlight-keyword'>很困难</span>。", r:0}, {t:"15. 我<span class='highlight-keyword'>容易</span>被别人甚至是被我自己的想象所吸引。", r:1}, {t:"16. 当我全神贯注做某件事时，如果被人打断，我<span class='highlight-keyword'>会</span>非常烦躁。", r:0}, {t:"17. 我<span class='highlight-keyword'>喜欢</span>和别人聊家常。", r:1}, {t:"18. 当我说话时，别人<span class='highlight-keyword'>并不总是</span>能插上话。", r:0}, {t:"19. 我对数字<span class='highlight-keyword'>很着迷</span>。", r:0}, {t:"20. 当我读故事的时候，我<span class='highlight-keyword'>很难</span>想象出人物长什么样。", r:0}, {t:"21. 我<span class='highlight-keyword'>不喜欢</span>读小说。", r:0}, {t:"22. 我<span class='highlight-keyword'>很难</span>交到新朋友。", r:0}, {t:"23. 我<span class='highlight-keyword'>总是</span>注意到图案或事物排列的规律。", r:0}, {t:"24. 我<span class='highlight-keyword'>更愿意</span>去剧院或博物馆，而不是去参加聚会。", r:0}, {t:"25. 即使我的日常生活被打乱，我也<span class='highlight-keyword'>不会</span>感到烦躁。", r:1}, {t:"26. 我经常<span class='highlight-keyword'>不知道</span>如何让对话继续下去。", r:0}, {t:"27. 跟我聊天的时候，如果不让我插嘴，我会觉得<span class='highlight-keyword'>很难受</span>。", r:1}, {t:"28. 我通常<span class='highlight-keyword'>更关注</span>大局，而不是细节。", r:1}, {t:"29. 我<span class='highlight-keyword'>不擅长</span>记住电话号码。", r:1}, {t:"30. 哪怕是环境或人的外观发生一点小变化，我通常也能<span class='highlight-keyword'>注意到</span>。", r:0}, {t:"31. 如果有人在谈话中感到无聊，我<span class='highlight-keyword'>能</span>觉察出来。", r:1}, {t:"32. 我发现做多任务处理<span class='highlight-keyword'>很容易</span>。", r:1}, {t:"33. 如果是电话聊天，我<span class='highlight-keyword'>不确定</span>什么时候该轮到我说话。", r:0}, {t:"34. 我<span class='highlight-keyword'>喜欢</span>做那些即兴发挥的事情。", r:1}, {t:"35. 我经常是<span class='highlight-keyword'>最后一个</span>听懂笑话的人。", r:0}, {t:"36. 通过别人的表情知道他们在想什么，对我来说<span class='highlight-keyword'>很容易</span>。", r:1}, {t:"37. 如果被打断了，我<span class='highlight-keyword'>能</span>很快回到刚才做的事情上。", r:1}, {t:"38. 我<span class='highlight-keyword'>擅长</span>闲聊。", r:1}, {t:"39. 别人经常告诉我，我老是在<span class='highlight-keyword'>重复</span>同样的话。", r:0}, {t:"40. 还是孩子的时候，我<span class='highlight-keyword'>喜欢</span>和其他孩子一起玩角色扮演游戏。", r:1}, {t:"41. 我<span class='highlight-keyword'>喜欢</span>收集特定类别的信息（如车型、植物等）。", r:0}, {t:"42. 哪怕是想某样东西是什么样（视觉化），对我来说也<span class='highlight-keyword'>很难</span>。", r:0}, {t:"43. 我<span class='highlight-keyword'>喜欢</span>周密地计划我参与的任何活动。", r:0}, {t:"44. 我<span class='highlight-keyword'>喜欢</span>社交场合。", r:1}, {t:"45. 我发现弄清楚别人的意图<span class='highlight-keyword'>很困难</span>。", r:0}, {t:"46. 新的环境让我<span class='highlight-keyword'>感到焦虑</span>。", r:0}, {t:"47. 我<span class='highlight-keyword'>喜欢</span>认识新朋友。", r:1}, {t:"48. 我是一个<span class='highlight-keyword'>很懂</span>社交礼仪的人。", r:1}, {t:"49. 我<span class='highlight-keyword'>不擅长</span>记住别人的生日。", r:1}, {t:"50. 这里的这个游戏<span class='highlight-keyword'>很容易</span>玩（即角色扮演或想象游戏）。", r:1}
                 ]
             },
             raads: {
-                title: "RAADS-R (80题完整版)",
+                title: "RAADS-R 深度评估",
                 questions: [
-                    {t:"1. 我是个很有同情心的人。", r:1}, {t:"2. 当我要去某个地方时，我需要在脑海里先排练一遍路线。", r:0}, {t:"3. 衣服上的标签让我感觉很难受。", r:0}, {t:"4. 我喜欢使用那些“成语”或俗语。", r:1}, {t:"5. 我经常甚至在不知不觉中摆弄手中的小东西。", r:0}, {t:"6. 我能在心里想象出如果我站在房间另一边，这间屋子看起来是什么样。", r:1}, {t:"7. 我很难搞清楚别人是不是在试图利用我。", r:0}, {t:"8. 我每天都有特定的例行公事，如果被打乱，我会很不安。", r:0}, {t:"9. 我对那种“约会”的社交规则感到困惑。", r:0}, {t:"10. 各种材质的质感（如衣服、家具）对我来说非常重要。", r:0}, {t:"11. 别人告诉我，我在谈话时声音音量控制得不好（太大或太小）。", r:0}, {t:"12. 某些食物的味道、口感或气味让我极度反感。", r:0}, {t:"13. 当我感到不知所措时，我会用某种动作安抚自己（如摇晃身体、拍手）。", r:0}, {t:"14. 我很难明白什么时候该轮到我说话。", r:0}, {t:"15. 我有时很难分辨别人是在开玩笑还是在嘲笑我。", r:0}, {t:"16. 哪怕是很轻微的身体接触，如果不是我预期的，我也很难受。", r:0}, {t:"17. 即使我和某人关系很好，我也很难把他当做“朋友”。", r:0}, {t:"18. 当有人跟我说话时，我很难长时间集中注意力听。", r:0}, {t:"19. 别人说我的声音听起来很单调、像机器人。", r:0}, {t:"20. 我觉得模仿别人的行为很难。", r:0}, {t:"21. 我能明白什么时候别人对我感到厌烦。", r:1}, {t:"22. 我对某些特定话题感兴趣的程度远超普通人。", r:0}, {t:"23. 我擅长闲聊（small talk）。", r:1}, {t:"24. 我有时会把词语的顺序搞混，或者说出没有意义的句子。", r:0}, {t:"25. 哪怕没人跟我说话，我也能在大脑里听到声音或短语。", r:0}, {t:"26. 我有时需要捂住耳朵来阻挡某些声音（如吸尘器、人群声）。", r:0}, {t:"27. 别人说我在分享我的兴趣时，细节给得太多了。", r:0}, {t:"28. 我能轻松地从别人的面部表情看出他们的感受。", r:1}, {t:"29. 我很难理解“潜台词”。", r:0}, {t:"30. 我对那些我不在乎的事情很难产生同理心。", r:0}, {t:"31. 我更喜欢一个人呆着，而不是和别人在一起。", r:0}, {t:"32. 我说话的语调通常很正常。", r:1}, {t:"33. 我有一些别人觉得奇怪的特殊爱好（如记车牌、时刻表）。", r:0}, {t:"34. 哪怕是很小的压力也会让我崩溃。", r:0}, {t:"35. 我很难理解虚构故事中人物的动机。", r:0}, {t:"36. 我专注于我的兴趣时，会忘记吃饭或睡觉。", r:0}, {t:"37. 我对疼痛的敏感度似乎比别人低。", r:0}, {t:"38. 我能自如地加入别人的对话。", r:1}, {t:"39. 我很难理解“互惠”的社交概念（你帮我，我帮你）。", r:0}, {t:"40. 我能够感知到我对别人的影响。", r:1}, {t:"41. 我有时会不由自主地重复听到的话（回声语言）。", r:0}, {t:"42. 别人告诉我，我的肢体语言很僵硬或很奇怪。", r:0}, {t:"43. 我喜欢从不同的角度看同一个东西。", r:0}, {t:"44. 我很难识别别人的面孔。", r:0}, {t:"45. 我对噪音非常敏感。", r:0}, {t:"46. 别人说我太较真了，不懂玩笑。", r:0}, {t:"47. 我倾向于从字面上理解别人的话。", r:0}, {t:"48. 我喜欢和别人分享我的成就。", r:1}, {t:"49. 我很难根据不同的听众调整我的说话方式。", r:0}, {t:"50. 别人说我有时候说话太直、太伤人，但我不是故意的。", r:0}, {t:"51. 我有我自己发明的一套语言或词汇。", r:0}, {t:"52. 我在学校时经常被欺负，但我不知道为什么。", r:0}, {t:"53. 我对某种颜色或形状非常着迷。", r:0}, {t:"54. 我很难在团队中工作。", r:0}, {t:"55. 我能够看出别人什么时候在撒谎。", r:1}, {t:"56. 我有时会不由自主地发出声音。", r:0}, {t:"57. 我很难理解那些不是直接说出来的社交规则。", r:0}, {t:"58. 别人说我总是在讲同一个话题。", r:0}, {t:"59. 我很难向别人描述我的感受。", r:0}, {t:"60. 我在社交场合感到非常焦虑。", r:0}, {t:"61. 我对光线非常敏感。", r:0}, {t:"62. 我不需要别人解释就能理解隐喻。", r:1}, {t:"63. 我喜欢从同一个路径走。", r:0}, {t:"64. 别人说我像个“老学究”。", r:0}, {t:"65. 我很难判断离别人多远才算是合适的距离（个人空间）。", r:0}, {t:"66. 我喜欢把东西按特定顺序排列。", r:0}, {t:"67. 我很难理解“假装游戏”。", r:0}, {t:"68. 我可以凭直觉知道别人对我的看法。", r:1}, {t:"69. 我喜欢旋转或看东西旋转。", r:0}, {t:"70. 我对温度的变化非常敏感。", r:0}, {t:"71. 我很难根据社交线索调整我的行为。", r:0}, {t:"72. 我经常被告知我打断了别人。", r:0}, {t:"73. 我喜欢背诵大量的事实数据。", r:0}, {t:"74. 我很难理解为什么别人会因为某些小事而生气。", r:0}, {t:"75. 我有时会因为感官过载而必须离开某个地方。", r:0}, {t:"76. 我很难维持友谊。", r:0}, {t:"77. 别人说我的表情很奇怪。", r:0}, {t:"78. 我需要把事情做完才能做下一件事。", r:0}, {t:"79. 我很难理解那些需要想象力的概念。", r:0}, {t:"80. 我喜欢那种可以预测的、有规律的生活。", r:0}
-                ]
-            },
-            eq: {
-                title: "EQ-40 共情商数 (40题)",
-                questions: [
-                    {t:"1. 我可以很容易地看出另一个人是否想加入谈话。", r:0}, {t:"2. 我很难看透为什么有些事会让别人那么心烦意乱。", r:1}, {t:"3. 我能立刻察觉到有人是否言不由衷。", r:0}, {t:"4. 在与人交谈时，我倾向于关注自己的想法而不是对方可能在想什么。", r:1}, {t:"5. 我发现很难理解那些与我完全不同的人的想法。", r:1}, {t:"6. 我很容易预测某人接下来会做什么。", r:0}, {t:"7. 当我不小心得罪了别人，我总是能很快意识到。", r:0}, {t:"8. 只有当别人很明显地表现出来时，我才知道他们是否高兴。", r:1}, {t:"9. 我能够本能地知道一个人的感受。", r:0}, {t:"10. 我很擅长在人们讲话时从字里行间听出他们的弦外之音。", r:0}, {t:"11. 我经常很难判断在社交场合该说什么话是恰当的。", r:1}, {t:"12. 在看电影时，我总是能知道每个人当下的感受。", r:0}, {t:"13. 我经常发现很难判断一个人是在尴尬还是在不舒服。", r:1}, {t:"14. 我可以很容易地把自己代入到书中角色的位置。", r:0}, {t:"15. 我能迅速察觉到某人是否在群体中感到局促不安。", r:0}, {t:"16. 我发现很难从别人的面部表情读懂他们的情绪。", r:1}, {t:"17. 我能立刻判断出别人是否有意掩饰他们的情绪。", r:0}, {t:"18. 当某人说了一件事但意思是另一件事时，我很擅长察觉。", r:0}, {t:"19. 我很难理解为什么有些事情对别人来说那么重要。", r:1}, {t:"20. 我能轻易分辨出某人是对我有兴趣还是仅仅是礼貌。", r:0}, {t:"21. 我很难知道什么时候该结束谈话。", r:1}, {t:"22. 我经常错过那些暗示我“该闭嘴了”的社交信号。", r:1}, {t:"23. 我能立刻看出某人的情绪变化。", r:0}, {t:"24. 当我讲笑话时，我能判断出人们是不是真的觉得好笑。", r:0}, {t:"25. 我经常发现很难理解社交礼仪背后的原因。", r:1}, {t:"26. 我能轻易地察觉到有人在撒谎。", r:0}, {t:"27. 即使别人没有说出来，我也能感受到他们的痛苦。", r:0}, {t:"28. 我很难理解朋友为什么会觉得被我冒犯了。", r:1}, {t:"29. 我能很容易地判断出一个人是想聊天还是想独处。", r:0}, {t:"30. 我经常因为误解了别人的意图而陷入麻烦。", r:1}, {t:"31. 我能自然地知道如何安慰一个伤心的人。", r:0}, {t:"32. 我很难理解别人的幽默点在哪里。", r:1}, {t:"33. 我能轻易地看出某人是否在掩饰他们的真实感受。", r:0}, {t:"34. 我经常在不经意间说出不合时宜的话。", r:1}, {t:"35. 我能迅速理解复杂的社交关系网。", r:0}, {t:"36. 我很难预测我的行为会给别人带来什么样的情绪反应。", r:1}, {t:"37. 我能轻易地察觉到房间里气氛的变化。", r:0}, {t:"38. 我经常很难分辨别人是在开玩笑还是认真的。", r:1}, {t:"39. 我能本能地理解别人的非语言交流信号。", r:0}, {t:"40. 我很难站在别人的角度看问题。", r:1}
-                ]
-            },
-            sq: {
-                title: "SQ-40 系统化商数 (40题)",
-                questions: [
-                    {t:"1. 我喜欢听有关不同类型的桥梁及其建造方式的信息。", r:0}, {t:"2. 我对天体的详细信息不感兴趣。", r:1}, {t:"3. 当我在家里看到某个物体时，我会思考它的构造和工作原理。", r:0}, {t:"4. 我对各国的货币种类不感兴趣。", r:1}, {t:"5. 看到山脉时，我会思考它是如何精确形成的。", r:0}, {t:"6. 我对无线通讯的技术细节不感兴趣。", r:1}, {t:"7. 我喜欢浏览电器商店，比较不同型号相机的技术参数。", r:0}, {t:"8. 看到动物时，我对它的分类属种不感兴趣。", r:1}, {t:"9. 我对政府的组织结构和法律体系很感兴趣。", r:0}, {t:"10. 我对如果不小心接错了电线会发生什么不感兴趣。", r:1}, {t:"11. 我着迷于机器的工作原理。", r:0}, {t:"12. 我对某个历史事件的具体日期不感兴趣。", r:1}, {t:"13. 当我买新电器时，我喜欢阅读所有的说明书细节。", r:0}, {t:"14. 我对植物的分类不感兴趣。", r:1}, {t:"15. 如果我有一台很好的音响，我想知道怎么调整参数能得到最好的声音。", r:0}, {t:"16. 我对高速公路的立交桥设计不感兴趣。", r:1}, {t:"17. 看到建筑物时，我对它的建造过程很感兴趣。", r:0}, {t:"18. 我对不同种类的火车引擎不感兴趣。", r:1}, {t:"19. 我喜欢修理东西，并弄清楚它们故障的原因。", r:0}, {t:"20. 我对通过统计数据来分析板球或足球联赛不感兴趣。", r:1}, {t:"21. 当我看地图时，我对等高线和地理特征很感兴趣。", r:0}, {t:"22. 我对家具的制作工艺不感兴趣。", r:1}, {t:"23. 如果我买了一台电脑，我想知道硬盘的具体容量和处理器速度。", r:0}, {t:"24. 我对股市的运作机制不感兴趣。", r:1}, {t:"25. 当我在火车站时，我喜欢看列车时刻表的规律。", r:0}, {t:"26. 我对不同种类的恐龙不感兴趣。", r:1}, {t:"27. 我对这一年里天气的变化模式很感兴趣。", r:0}, {t:"28. 我对由于光圈变化导致的景深变化不感兴趣。", r:1}, {t:"29. 我对不同树木的叶子形状很感兴趣。", r:0}, {t:"30. 我对不同类型的岩石层不感兴趣。", r:1}, {t:"31. 我喜欢根据特定的分类整理我的音乐收藏。", r:0}, {t:"32. 我对不同汽车引擎的功率差异不感兴趣。", r:1}, {t:"33. 我对语言的语法规则和结构很感兴趣。", r:0}, {t:"34. 我对如何计算投资回报率不感兴趣。", r:1}, {t:"35. 我喜欢了解不同国家选举制度的运作方式。", r:0}, {t:"36. 我对乐器的发声原理不感兴趣。", r:1}, {t:"37. 我对不同类型的飞机型号很感兴趣。", r:0}, {t:"38. 我对如何编写计算机代码不感兴趣。", r:1}, {t:"39. 我经常注意到别人说话中的逻辑错误。", r:0}, {t:"40. 我对DIY或家居装修的技术细节不感兴趣。", r:1}
+                    {t:"1. 我是个很有同情心的人。", r:1}, {t:"2. 当我要去某个地方时，我<span class='highlight-keyword'>需要</span>在脑海里先排练一遍路线。", r:0}, {t:"3. 衣服上的标签让我<span class='highlight-keyword'>感觉难受</span>。", r:0}, {t:"4. 我<span class='highlight-keyword'>喜欢</span>使用那些“成语”或俗语。", r:1}, {t:"5. 我经常甚至在不知不觉中<span class='highlight-keyword'>摆弄</span>手中的小东西。", r:0}, {t:"6. 我<span class='highlight-keyword'>能</span>在心里想象出如果我站在房间另一边，这间屋子看起来是什么样。", r:1}, {t:"7. 我<span class='highlight-keyword'>很难</span>搞清楚别人是不是在试图利用我。", r:0}, {t:"8. 我每天<span class='highlight-keyword'>都有</span>特定的例行公事，如果被打乱，我会很不安。", r:0}, {t:"9. 我对那种“约会”的社交规则<span class='highlight-keyword'>感到困惑</span>。", r:0}, {t:"10. 各种材质的质感（如衣服、家具）对我来说<span class='highlight-keyword'>非常重要</span>。", r:0}, {t:"11. 别人告诉我，我在谈话时声音音量<span class='highlight-keyword'>控制不好</span>。", r:0}, {t:"12. 某些食物的味道、口感或气味让我<span class='highlight-keyword'>极度反感</span>。", r:0}, {t:"13. 当我感到不知所措时，我<span class='highlight-keyword'>会</span>用某种动作安抚自己（如摇晃身体、拍手）。", r:0}, {t:"14. 我<span class='highlight-keyword'>很难</span>明白什么时候该轮到我说话。", r:0}, {t:"15. 我有时<span class='highlight-keyword'>很难</span>分辨别人是在开玩笑还是在嘲笑我。", r:0}, {t:"16. 哪怕是很轻微的身体接触，如果不是我预期的，我也<span class='highlight-keyword'>很难受</span>。", r:0}, {t:"17. 即使我和某人关系很好，我也<span class='highlight-keyword'>很难</span>把他当做“朋友”。", r:0}, {t:"18. 当有人跟我说话时，我<span class='highlight-keyword'>很难</span>长时间集中注意力听。", r:0}, {t:"19. 别人说我的声音听起来<span class='highlight-keyword'>很单调</span>、像机器人。", r:0}, {t:"20. 我觉得模仿别人的行为<span class='highlight-keyword'>很难</span>。", r:0}, {t:"21. 我<span class='highlight-keyword'>能</span>明白什么时候别人对我感到厌烦。", r:1}, {t:"22. 我对某些特定话题感兴趣的程度<span class='highlight-keyword'>远超</span>普通人。", r:0}, {t:"23. 我<span class='highlight-keyword'>擅长</span>闲聊（small talk）。", r:1}, {t:"24. 我有时会把词语的顺序<span class='highlight-keyword'>搞混</span>。", r:0}, {t:"25. 哪怕没人跟我说话，我也<span class='highlight-keyword'>能</span>在大脑里听到声音或短语。", r:0}, {t:"26. 我有时<span class='highlight-keyword'>需要</span>捂住耳朵来阻挡某些声音（如吸尘器、人群声）。", r:0}, {t:"27. 别人说我在分享我的兴趣时，细节给得<span class='highlight-keyword'>太多了</span>。", r:0}, {t:"28. 我<span class='highlight-keyword'>能</span>轻松地从别人的面部表情看出他们的感受。", r:1}, {t:"29. 我<span class='highlight-keyword'>很难</span>理解“潜台词”。", r:0}, {t:"30. 我对那些我不在乎的事情<span class='highlight-keyword'>很难</span>产生同理心。", r:0}, {t:"31. 我<span class='highlight-keyword'>更喜欢</span>一个人呆着，而不是和别人在一起。", r:0}, {t:"32. 我说话的语调通常<span class='highlight-keyword'>很正常</span>。", r:1}, {t:"33. 我有<span class='highlight-keyword'>一些</span>别人觉得奇怪的特殊爱好。", r:0}, {t:"34. 哪怕是很小的压力也会让我<span class='highlight-keyword'>崩溃</span>。", r:0}, {t:"35. 我<span class='highlight-keyword'>很难</span>理解虚构故事中人物的动机。", r:0}, {t:"36. 我专注于我的兴趣时，<span class='highlight-keyword'>会</span>忘记吃饭或睡觉。", r:0}, {t:"37. 我对疼痛的敏感度似乎比别人<span class='highlight-keyword'>低</span>。", r:0}, {t:"38. 我<span class='highlight-keyword'>能</span>自如地加入别人的对话。", r:1}, {t:"39. 我<span class='highlight-keyword'>很难</span>理解“互惠”的社交概念。", r:0}, {t:"40. 我<span class='highlight-keyword'>能够</span>感知到我对别人的影响。", r:1}, {t:"41. 我有时<span class='highlight-keyword'>会</span>不由自主地重复听到的话（回声语言）。", r:0}, {t:"42. 别人告诉我，我的肢体语言<span class='highlight-keyword'>很僵硬</span>或很奇怪。", r:0}, {t:"43. 我<span class='highlight-keyword'>喜欢</span>从不同的角度看同一个东西。", r:0}, {t:"44. 我<span class='highlight-keyword'>很难</span>识别别人的面孔。", r:0}, {t:"45. 我对噪音<span class='highlight-keyword'>非常敏感</span>。", r:0}, {t:"46. 别人说我太较真了，<span class='highlight-keyword'>不懂</span>玩笑。", r:0}, {t:"47. 我<span class='highlight-keyword'>倾向于</span>从字面上理解别人的话。", r:0}, {t:"48. 我<span class='highlight-keyword'>喜欢</span>和别人分享我的成就。", r:1}, {t:"49. 我<span class='highlight-keyword'>很难</span>根据不同的听众调整我的说话方式。", r:0}, {t:"50. 别人说我有时候说话太直、太伤人，但我<span class='highlight-keyword'>不是</span>故意的。", r:0}, {t:"51. 我有我自己<span class='highlight-keyword'>发明</span>的一套语言或词汇。", r:0}, {t:"52. 我在学校时经常<span class='highlight-keyword'>被欺负</span>。", r:0}, {t:"53. 我对某种颜色或形状<span class='highlight-keyword'>非常着迷</span>。", r:0}, {t:"54. 我<span class='highlight-keyword'>很难</span>在团队中工作。", r:0}, {t:"55. 我<span class='highlight-keyword'>能够</span>看出别人什么时候在撒谎。", r:1}, {t:"56. 我有时<span class='highlight-keyword'>会</span>不由自主地发出声音。", r:0}, {t:"57. 我<span class='highlight-keyword'>很难</span>理解那些不是直接说出来的社交规则。", r:0}, {t:"58. 别人说我<span class='highlight-keyword'>总是</span>在讲同一个话题。", r:0}, {t:"59. 我<span class='highlight-keyword'>很难</span>向别人描述我的感受。", r:0}, {t:"60. 我在社交场合感到<span class='highlight-keyword'>非常焦虑</span>。", r:0}, {t:"61. 我对光线<span class='highlight-keyword'>非常敏感</span>。", r:0}, {t:"62. 我<span class='highlight-keyword'>不需要</span>别人解释就能理解隐喻。", r:1}, {t:"63. 我<span class='highlight-keyword'>喜欢</span>从同一个路径走。", r:0}, {t:"64. 别人说我像个“老学究”。", r:0}, {t:"65. 我<span class='highlight-keyword'>很难</span>判断离别人多远才算是合适的距离（个人空间）。", r:0}, {t:"66. 我<span class='highlight-keyword'>喜欢</span>把东西按特定顺序排列。", r:0}, {t:"67. 我<span class='highlight-keyword'>很难</span>理解“假装游戏”。", r:0}, {t:"68. 我<span class='highlight-keyword'>可以</span>凭直觉知道别人对我的看法。", r:1}, {t:"69. 我<span class='highlight-keyword'>喜欢</span>旋转或看东西旋转。", r:0}, {t:"70. 我对温度的变化<span class='highlight-keyword'>非常敏感</span>。", r:0}, {t:"71. 我<span class='highlight-keyword'>很难</span>根据社交线索调整我的行为。", r:0}, {t:"72. 我经常被告知我<span class='highlight-keyword'>打断</span>了别人。", r:0}, {t:"73. 我<span class='highlight-keyword'>喜欢</span>背诵大量的事实数据。", r:0}, {t:"74. 我<span class='highlight-keyword'>很难</span>理解为什么别人会因为某些小事而生气。", r:0}, {t:"75. 我有时会因为感官过载而<span class='highlight-keyword'>必须</span>离开某个地方。", r:0}, {t:"76. 我<span class='highlight-keyword'>很难</span>维持友谊。", r:0}, {t:"77. 别人说我的表情<span class='highlight-keyword'>很奇怪</span>。", r:0}, {t:"78. 我<span class='highlight-keyword'>需要</span>把事情做完才能做下一件事。", r:0}, {t:"79. 我<span class='highlight-keyword'>很难</span>理解那些需要想象力的概念。", r:0}, {t:"80. 我<span class='highlight-keyword'>喜欢</span>那种可以预测的、有规律的生活。", r:0}
                 ]
             },
             catq: {
-                title: "CAT-Q 伪装特征 (25题)",
+                title: "CAT-Q 社交伪装",
                 questions: [
-                    {t:"1. 当我和别人在一起时，我感觉我在“表演”。", r:0}, {t:"2. 我感觉我不真正知道我是谁，因为在不同人面前我是不同的样子。", r:0}, {t:"3. 我会思考我在社交中给别人的印象。", r:0}, {t:"4. 我在社交场合比我自己独处时要花费更多的精力。", r:0}, {t:"5. 我需要别人的支持才能进行社交。", r:0}, {t:"6. 我在与人互动时，会刻意模仿他们的肢体语言。", r:0}, {t:"7. 我会练习我的面部表情和肢体语言，以确保它们看起来自然。", r:0}, {t:"8. 我不在乎给别人留下什么印象。", r:1}, {t:"9. 我会密切监视别人的反应，以调整我自己的行为。", r:0}, {t:"10. 在社交互动之前，我会排练我可能会说的话。", r:0}, {t:"11. 我在社交场合中会通过保持安静来避免引起注意。", r:0}, {t:"12. 我会强迫自己与人进行目光接触。", r:0}, {t:"13. 我必须强迫自己与人互动。", r:0}, {t:"14. 在社交场合，我并不觉得自己是在“假装”。", r:1}, {t:"15. 我大部分的社交技巧是从观察别人学来的，而不是天生的。", r:0}, {t:"16. 我会通过重复别人的话来保持对话。", r:0}, {t:"17. 在不同的社交圈子里，我会展现出不同的人格。", r:0}, {t:"18. 我总是意识到我在做什么以及这在别人眼中看起来如何。", r:0}, {t:"19. 我可以自由地做我自己，不需要调整我的行为。", r:1}, {t:"20. 别人眼中的我，并不是真正的我。", r:0}, {t:"21. 我会为了合群而学习特定的话题。", r:0}, {t:"22. 我在社交场合很放松。", r:1}, {t:"23. 我会为了融入群体而隐藏自己独特的兴趣。", r:0}, {t:"24. 我会为了显得“正常”而避免做某些动作（如重复性动作）。", r:0}, {t:"25. 我在社交互动后需要很长时间来恢复精力。", r:0}
+                    {t:"1. 当我和别人在一起时，我感觉我在“<span class='highlight-keyword'>表演</span>”。", r:0}, {t:"2. 我感觉我不真正知道我是谁，因为在不同人面前我是<span class='highlight-keyword'>不同的样子</span>。", r:0}, {t:"3. 我<span class='highlight-keyword'>会思考</span>我在社交中给别人的印象。", r:0}, {t:"4. 我在社交场合比我自己独处时要花费<span class='highlight-keyword'>更多</span>的精力。", r:0}, {t:"5. 我<span class='highlight-keyword'>需要</span>别人的支持才能进行社交。", r:0}, {t:"6. 我<span class='highlight-keyword'>会</span>刻意模仿他们的肢体语言。", r:0}, {t:"7. 我<span class='highlight-keyword'>会</span>练习我的面部表情和肢体语言。", r:0}, {t:"8. 我<span class='highlight-keyword'>不在乎</span>给别人留下什么印象。", r:1}, {t:"9. 我<span class='highlight-keyword'>会</span>密切监视别人的反应，以调整我自己的行为。", r:0}, {t:"10. 在社交互动之前，我<span class='highlight-keyword'>会</span>排练我可能会说的话。", r:0}, {t:"11. 我在社交场合中会通过保持安静来避免<span class='highlight-keyword'>引起注意</span>。", r:0}, {t:"12. 我<span class='highlight-keyword'>会</span>强迫自己与人进行目光接触。", r:0}, {t:"13. 我<span class='highlight-keyword'>必须</span>强迫自己与人互动。", r:0}, {t:"14. 在社交场合，我<span class='highlight-keyword'>并不觉得</span>自己是在“假装”。", r:1}, {t:"15. 我大部分的社交技巧是从<span class='highlight-keyword'>观察</span>别人学来的。", r:0}, {t:"16. 我<span class='highlight-keyword'>会</span>通过重复别人的话来保持对话。", r:0}, {t:"17. 在不同的社交圈子里，我<span class='highlight-keyword'>会</span>展现出不同的人格。", r:0}, {t:"18. 我<span class='highlight-keyword'>总是</span>意识到我在做什么以及这在别人眼中看起来如何。", r:0}, {t:"19. 我<span class='highlight-keyword'>可以</span>自由地做我自己，不需要调整我的行为。", r:1}, {t:"20. 别人眼中的我，<span class='highlight-keyword'>并不是</span>真正的我。", r:0}, {t:"21. 我<span class='highlight-keyword'>会</span>为了合群而学习特定的话题。", r:0}, {t:"22. 我在社交场合<span class='highlight-keyword'>很放松</span>。", r:1}, {t:"23. 我<span class='highlight-keyword'>会</span>为了融入群体而隐藏自己独特的兴趣。", r:0}, {t:"24. 我<span class='highlight-keyword'>会</span>为了显得“正常”而避免做某些动作。", r:0}, {t:"25. 我在社交互动后<span class='highlight-keyword'>需要</span>很长时间来恢复精力。", r:0}
+                ]
+            },
+            eq: {
+                title: "EQ-40 共情商数",
+                questions: [
+                    {t:"1. 我<span class='highlight-keyword'>可以</span>很容易地看出另一个人是否想加入谈话。", r:0}, {t:"2. 我<span class='highlight-keyword'>很难</span>看透为什么有些事会让别人那么心烦意乱。", r:1}, {t:"3. 我<span class='highlight-keyword'>能</span>立刻察觉到有人是否言不由衷。", r:0}, {t:"4. 在与人交谈时，我<span class='highlight-keyword'>倾向于</span>关注自己的想法而不是对方可能在想什么。", r:1}, {t:"5. 我发现<span class='highlight-keyword'>很难</span>理解那些与我完全不同的人的想法。", r:1}, {t:"6. 我<span class='highlight-keyword'>很容易</span>预测某人接下来会做什么。", r:0}, {t:"7. 当我不小心得罪了别人，我总是<span class='highlight-keyword'>能</span>很快意识到。", r:0}, {t:"8. <span class='highlight-keyword'>只有当</span>别人很明显地表现出来时，我才知道他们是否高兴。", r:1}, {t:"9. 我<span class='highlight-keyword'>能够</span>本能地知道一个人的感受。", r:0}, {t:"10. 我<span class='highlight-keyword'>很擅长</span>在人们讲话时从字里行间听出他们的弦外之音。", r:0}, {t:"11. 我经常<span class='highlight-keyword'>很难</span>判断在社交场合该说什么话是恰当的。", r:1}, {t:"12. 在看电影时，我总是<span class='highlight-keyword'>能</span>知道每个人当下的感受。", r:0}, {t:"13. 我经常发现<span class='highlight-keyword'>很难</span>判断一个人是在尴尬还是在不舒服。", r:1}, {t:"14. 我<span class='highlight-keyword'>可以</span>很容易地把自己代入到书中角色的位置。", r:0}, {t:"15. 我<span class='highlight-keyword'>能</span>迅速察觉到某人是否在群体中感到局促不安。", r:0}, {t:"16. 我发现<span class='highlight-keyword'>很难</span>从别人的面部表情读懂他们的情绪。", r:1}, {t:"17. 我<span class='highlight-keyword'>能</span>立刻判断出别人是否有意掩饰他们的情绪。", r:0}, {t:"18. 当某人说了一件事但意思是另一件事时，我<span class='highlight-keyword'>很擅长</span>察觉。", r:0}, {t:"19. 我<span class='highlight-keyword'>很难</span>理解为什么有些事情对别人来说那么重要。", r:1}, {t:"20. 我<span class='highlight-keyword'>能</span>轻易分辨出某人是对我有兴趣还是仅仅是礼貌。", r:0}, {t:"21. 我<span class='highlight-keyword'>很难</span>知道什么时候该结束谈话。", r:1}, {t:"22. 我经常<span class='highlight-keyword'>错过</span>那些暗示我“该闭嘴了”的社交信号。", r:1}, {t:"23. 我<span class='highlight-keyword'>能</span>立刻看出某人的情绪变化。", r:0}, {t:"24. 当我讲笑话时，我<span class='highlight-keyword'>能</span>判断出人们是不是真的觉得好笑。", r:0}, {t:"25. 我经常发现<span class='highlight-keyword'>很难</span>理解社交礼仪背后的原因。", r:1}, {t:"26. 我<span class='highlight-keyword'>能</span>轻易地察觉到有人在撒谎。", r:0}, {t:"27. 即使别人没有说出来，我也<span class='highlight-keyword'>能</span>感受到他们的痛苦。", r:0}, {t:"28. 我<span class='highlight-keyword'>很难</span>理解朋友为什么会觉得被我冒犯了。", r:1}, {t:"29. 我<span class='highlight-keyword'>能</span>很容易地判断出一个人是想聊天还是想独处。", r:0}, {t:"30. 我经常因为误解了别人的意图而<span class='highlight-keyword'>陷入麻烦</span>。", r:1}, {t:"31. 我<span class='highlight-keyword'>能</span>自然地知道如何安慰一个伤心的人。", r:0}, {t:"32. 我<span class='highlight-keyword'>很难</span>理解别人的幽默点在哪里。", r:1}, {t:"33. 我<span class='highlight-keyword'>能</span>轻易地看出某人是否在掩饰他们的真实感受。", r:0}, {t:"34. 我经常在不经意间说出<span class='highlight-keyword'>不合时宜</span>的话。", r:1}, {t:"35. 我<span class='highlight-keyword'>能</span>迅速理解复杂的社交关系网。", r:0}, {t:"36. 我<span class='highlight-keyword'>很难</span>预测我的行为会给别人带来什么样的情绪反应。", r:1}, {t:"37. 我<span class='highlight-keyword'>能</span>轻易地察觉到房间里气氛的变化。", r:0}, {t:"38. 我经常<span class='highlight-keyword'>很难</span>分辨别人是在开玩笑还是认真的。", r:1}, {t:"39. 我<span class='highlight-keyword'>能</span>本能地理解别人的非语言交流信号。", r:0}, {t:"40. 我<span class='highlight-keyword'>很难</span>站在别人的角度看问题。", r:1}
+                ]
+            },
+            sq: {
+                title: "SQ-40 系统化商数",
+                questions: [
+                    {t:"1. 我<span class='highlight-keyword'>喜欢</span>听有关不同类型的桥梁及其建造方式的信息。", r:0}, {t:"2. 我对天体的详细信息<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"3. 当我在家里看到某个物体时，我<span class='highlight-keyword'>会思考</span>它的构造和工作原理。", r:0}, {t:"4. 我对各国的货币种类<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"5. 看到山脉时，我<span class='highlight-keyword'>会思考</span>它是如何精确形成的。", r:0}, {t:"6. 我对无线通讯的技术细节<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"7. 我<span class='highlight-keyword'>喜欢</span>浏览电器商店，比较不同型号相机的技术参数。", r:0}, {t:"8. 看到动物时，我对它的分类属种<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"9. 我对政府的组织结构和法律体系<span class='highlight-keyword'>很感兴趣</span>。", r:0}, {t:"10. 我对如果不小心接错了电线会发生什么<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"11. 我<span class='highlight-keyword'>着迷于</span>机器的工作原理。", r:0}, {t:"12. 我对某个历史事件的具体日期<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"13. 当我买新电器时，我<span class='highlight-keyword'>喜欢</span>阅读所有的说明书细节。", r:0}, {t:"14. 我对植物的分类<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"15. 如果我有一台很好的音响，我<span class='highlight-keyword'>想知道</span>怎么调整参数能得到最好的声音。", r:0}, {t:"16. 我对高速公路的立交桥设计<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"17. 看到建筑物时，我对它的建造过程<span class='highlight-keyword'>很感兴趣</span>。", r:0}, {t:"18. 我对不同种类的火车引擎<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"19. 我<span class='highlight-keyword'>喜欢</span>修理东西，并弄清楚它们故障的原因。", r:0}, {t:"20. 我对通过统计数据来分析板球或足球联赛<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"21. 当我看地图时，我对等高线和地理特征<span class='highlight-keyword'>很感兴趣</span>。", r:0}, {t:"22. 我对家具的制作工艺<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"23. 如果我买了一台电脑，我<span class='highlight-keyword'>想知道</span>硬盘的具体容量和处理器速度。", r:0}, {t:"24. 我对股市的运作机制<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"25. 当我在火车站时，我<span class='highlight-keyword'>喜欢</span>看列车时刻表的规律。", r:0}, {t:"26. 我对不同种类的恐龙<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"27. 我对这一年里天气的变化模式<span class='highlight-keyword'>很感兴趣</span>。", r:0}, {t:"28. 我对由于光圈变化导致的景深变化<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"29. 我对不同树木的叶子形状<span class='highlight-keyword'>很感兴趣</span>。", r:0}, {t:"30. 我对不同类型的岩石层<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"31. 我<span class='highlight-keyword'>喜欢</span>根据特定的分类整理我的音乐收藏。", r:0}, {t:"32. 我对不同汽车引擎的功率差异<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"33. 我对语言的语法规则和结构<span class='highlight-keyword'>很感兴趣</span>。", r:0}, {t:"34. 我对如何计算投资回报率<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"35. 我<span class='highlight-keyword'>喜欢</span>了解不同国家选举制度的运作方式。", r:0}, {t:"36. 我对乐器的发声原理<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"37. 我对不同类型的飞机型号<span class='highlight-keyword'>很感兴趣</span>。", r:0}, {t:"38. 我对如何编写计算机代码<span class='highlight-keyword'>不感兴趣</span>。", r:1}, {t:"39. 我经常<span class='highlight-keyword'>注意到</span>别人说话中的逻辑错误。", r:0}, {t:"40. 我对DIY或家居装修的技术细节<span class='highlight-keyword'>不感兴趣</span>。", r:1}
                 ]
             }
         };
@@ -438,11 +417,11 @@
                 zoom: 100,
                 activeTest: null,
                 idx: 0,
-                answers: { aq: [], raads: [], catq: [], eq: [], sq: [] },
-                profile: { age: '', gender: 'female', job: 'tech', sensory: 'mid', social: 'drain', routine: 'plan' }
+                answers: { aq: [], raads: [], eq: [], sq: [], catq: [] },
+                profile: { age: '', gender: 'female', job: 'tech', sensory: 'mid', social: 'drain', routine: 'plan' },
+                devModeCounter: 0 // 轮次计数
             },
 
-            // --- 字体缩放 ---
             adjustFont(dir) {
                 this.state.zoom += dir * 10;
                 if(this.state.zoom < 80) this.state.zoom = 80;
@@ -450,7 +429,6 @@
                 document.documentElement.style.fontSize = (this.state.zoom / 100 * 16) + 'px';
             },
 
-            // --- 导航控制 ---
             viewDashboard() {
                 document.getElementById('view-quiz').classList.add('hidden');
                 document.getElementById('view-report').classList.add('hidden');
@@ -465,7 +443,7 @@
                     const el = document.getElementById(`st-${k}`);
                     if(done) {
                         el.innerText = "已完成";
-                        el.className = "text-xs font-bold text-mint-500 bg-mint-50 px-2 py-1 rounded";
+                        el.className = "text-xs font-bold text-teal-600 bg-teal-50 px-2 py-1 rounded";
                     }
                     return done;
                 });
@@ -474,19 +452,16 @@
                 const btn = document.getElementById('btn-analyze');
                 if(all) {
                     btn.disabled = false;
-                    btn.className = "w-full py-3 bg-gradient-to-r from-violet-600 to-brand-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.01] transition cursor-pointer border border-white/20";
+                    btn.className = "w-full py-3 bg-gradient-to-r from-sky-600 to-indigo-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.01] transition cursor-pointer border border-white/20";
                     btn.innerText = "生成深度分析报告 ✨";
                 }
             },
 
-            // --- 测验逻辑 ---
             startTest(id) {
                 this.state.activeTest = id;
                 this.state.idx = 0;
-                // 初始化答案数组
                 if(this.state.answers[id].length === 0) this.state.answers[id] = new Array(db[id].questions.length);
                 
-                // 找到第一个未做的题
                 const firstEmpty = this.state.answers[id].findIndex(x => x === undefined);
                 if(firstEmpty !== -1) this.state.idx = firstEmpty;
 
@@ -502,44 +477,63 @@
                 const q = db[id].questions[i];
                 const total = db[id].questions.length;
 
-                // 界面更新
                 document.getElementById('quiz-title').innerText = db[id].title;
                 document.getElementById('quiz-counter').innerText = `${i+1}/${total}`;
                 document.getElementById('quiz-progress').style.width = `${((i)/total)*100}%`;
-                document.getElementById('question-text').innerText = q.t;
+                document.getElementById('question-text').innerHTML = q.t;
 
-                // 上一题按钮状态
                 const btnPrev = document.getElementById('btn-prev');
                 btnPrev.disabled = i === 0;
-                btnPrev.className = i === 0 ? "opacity-0 px-6 py-2" : "px-6 py-2 rounded-lg text-slate-400 hover:bg-slate-50 hover:text-slate-600 transition";
+                btnPrev.className = i === 0 ? "opacity-0 px-6 py-2" : "px-6 py-2 rounded-xl border border-slate-200 text-slate-500 font-bold hover:bg-slate-50 transition";
 
-                // 选项生成与引导语
                 const cont = document.getElementById('options-container');
-                cont.innerHTML = '';
+                cont.innerHTML = ''; 
                 
                 let opts = [];
                 let guide = "";
 
                 if(id === 'raads') {
-                    opts = [{t:"现在和童年都是这样", v:3}, {t:"仅在现在是这样", v:2}, {t:"仅在童年是这样", v:1}, {t:"从不这样", v:0}];
-                    guide = "💡 提示：RAADS-R 重点考察特质的持续性。如果您记得小时候有此情况但现在学会了隐藏，请选择包含‘童年’的选项。";
+                    opts = [
+                        {t:"现在和童年都是这样", v:3}, 
+                        {t:"仅在现在是这样", v:2}, 
+                        {t:"仅在童年是这样", v:1}, 
+                        {t:"不确定 / 中立", v:0.5},
+                        {t:"从不这样", v:0}
+                    ];
+                    guide = "💡 提示：RAADS-R 考察特质的持续性。如果您记得小时候有此情况但现在学会了隐藏，请选择包含‘童年’的选项。";
                 } else if(id === 'catq') {
-                    opts = [{t:"非常同意", v:7}, {t:"同意", v:6}, {t:"有点同意", v:5}, {t:"中立", v:4}, {t:"有点不同意", v:3}, {t:"不同意", v:2}, {t:"非常不同意", v:1}];
+                    opts = [
+                        {t:"非常同意", v:5},
+                        {t:"比较同意", v:4},
+                        {t:"中立 / 不确定", v:3},
+                        {t:"比较不同意", v:2},
+                        {t:"非常不同意", v:1}
+                    ];
                     guide = "💡 提示：请根据您在社交场合的真实内心感受回答，而非别人看到的表面行为。";
                 } else {
-                    opts = [{t:"完全同意", v:1}, {t:"比较同意", v:2}, {t:"比较不同意", v:3}, {t:"完全不同意", v:4}];
-                    guide = "💡 提示：'完全同意'表示这非常符合您的日常体验；'比较同意'表示在大多数情况下符合。";
+                    opts = [
+                        {t:"非常同意", v:1},
+                        {t:"比较同意", v:1},
+                        {t:"中立 / 不确定", v:0.5},
+                        {t:"比较不同意", v:0},
+                        {t:"非常不同意", v:0}
+                    ];
+                    guide = "💡 提示：引入了‘中立’选项以减轻选择压力。若题目描述在您身上不明显或视情况而定，可选‘中立’。";
                 }
 
                 document.getElementById('question-guide').innerText = guide;
 
                 opts.forEach(opt => {
                     const btn = document.createElement('button');
-                    // 检查是否已选
                     const isSelected = this.state.answers[id][i] === opt.v;
-                    btn.className = `option-btn w-full p-4 text-left border rounded-xl hover:border-brand-400 hover:bg-brand-50 transition font-medium text-lg ${isSelected ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-slate-200 bg-white text-slate-600'}`;
+                    btn.className = `option-btn w-full p-4 text-left border rounded-xl font-medium text-lg ${isSelected ? 'selected' : 'border-slate-200 bg-white text-slate-600 hover:border-sky-400 hover:bg-sky-50'}`;
                     btn.innerText = opt.t;
-                    btn.onclick = () => this.selectOption(opt.v);
+                    btn.onclick = (e) => {
+                        const allBtns = cont.querySelectorAll('.option-btn');
+                        allBtns.forEach(b => b.classList.remove('selected'));
+                        e.currentTarget.classList.add('selected');
+                        this.selectOption(opt.v);
+                    };
                     cont.appendChild(btn);
                 });
             },
@@ -547,11 +541,7 @@
             selectOption(val) {
                 const id = this.state.activeTest;
                 this.state.answers[id][this.state.idx] = val;
-                
-                // 视觉反馈后跳转
-                setTimeout(() => {
-                    this.nextQuestion();
-                }, 200); 
+                setTimeout(() => { this.nextQuestion(); }, 250);
             },
 
             nextQuestion() {
@@ -571,15 +561,71 @@
                 }
             },
 
-            // 开发者填充
+            // --- 开发者轮次模式 ---
             devFill() {
+                const personas = [
+                    {   // 1. 显性 ASD
+                        name: "显性典型特质",
+                        profile: { age: '28', gender: 'male', job: 'tech', sensory: 'high', social: 'crash', routine: 'rigid' },
+                        scores: { aq: 45, raads: 180, catq: 70, eq: 15, sq: 65 }
+                    },
+                    {   // 2. 隐性/高伪装 ASD (女性)
+                        name: "隐性高伪装特质",
+                        profile: { age: '32', gender: 'female', job: 'art', sensory: 'mid', social: 'drain', routine: 'flex' },
+                        scores: { aq: 28, raads: 140, catq: 115, eq: 55, sq: 25 }
+                    },
+                    {   // 3. 神经典型 NT
+                        name: "非典型/神经典型",
+                        profile: { age: '25', gender: 'male', job: 'biz', sensory: 'low', social: 'charge', routine: 'plan' },
+                        scores: { aq: 12, raads: 30, catq: 40, eq: 60, sq: 30 }
+                    }
+                ];
+
+                const mode = this.state.devModeCounter % 3;
+                const persona = personas[mode];
+                
+                alert(`开发者模式：已加载 [${persona.name}] 组合数据`);
+
+                document.getElementById('pf-age').value = persona.profile.age;
+                document.getElementById('pf-gender').value = persona.profile.gender;
+                document.getElementById('pf-job').value = persona.profile.job;
+                document.getElementById('pf-sensory').value = persona.profile.sensory;
+                document.getElementById('pf-social').value = persona.profile.social;
+                document.getElementById('pf-routine').value = persona.profile.routine;
+
                 Object.keys(db).forEach(k => {
-                    this.state.answers[k] = new Array(db[k].questions.length).fill(k==='catq'?6:1);
+                    const targetScore = persona.scores[k];
+                    const totalQ = db[k].questions.length;
+                    const ans = new Array(totalQ).fill(0);
+                    
+                    if(['aq','eq','sq'].includes(k)) {
+                        for(let i=0; i<totalQ; i++) {
+                            const r = db[k].questions[i].r;
+                            if(i < targetScore) ans[i] = (r===0 ? 1 : 0); 
+                            else ans[i] = (r===0 ? 0 : 1);
+                        }
+                    } else if(k === 'raads') {
+                        let current = 0;
+                        for(let i=0; i<totalQ; i++) {
+                            const remain = targetScore - current;
+                            const val = Math.min(3, Math.max(0, remain));
+                            ans[i] = val;
+                            current += val;
+                        }
+                    } else if(k === 'catq') {
+                        // CAT-Q (1-5 scale)
+                        const avg = Math.floor(targetScore / totalQ); 
+                        for(let i=0; i<totalQ; i++) ans[i] = avg > 5 ? 5 : (avg < 1 ? 1 : avg); 
+                        // Simplified fill
+                    }
+                    this.state.answers[k] = ans;
                 });
+
+                this.state.devModeCounter++;
                 this.viewDashboard();
             },
 
-            // ================= 核心：深度报告引擎 =================
+            // --- 报告生成 ---
             generateReport() {
                 document.getElementById('view-dashboard').classList.add('hidden');
                 document.getElementById('view-report').classList.remove('hidden');
@@ -602,22 +648,44 @@
                     sq: this.calcScore('sq')
                 };
 
-                // 头部信息
-                document.getElementById('report-date').innerText = new Date().toLocaleDateString();
-                document.getElementById('rp-info').innerText = `${p.age}岁 / ${p.gender === 'female' ? '女性' : '男性'}`;
+                let el_date = document.getElementById('report-date');
+                if(!el_date) {
+                    const viewReport = document.getElementById('view-report');
+                    if(viewReport) {
+                        const headerRight = viewReport.querySelector('.text-right');
+                        el_date = document.createElement('div');
+                        el_date.id = 'report-date';
+                        el_date.className = 'text-sm font-mono';
+                        if(headerRight) headerRight.prepend(el_date);
+                        else viewReport.prepend(el_date);
+                    }
+                }
+                if(el_date) el_date.innerText = new Date().toLocaleDateString();
+
+                function ensureAndSet(id, text, className) {
+                    let el = document.getElementById(id);
+                    if(!el) {
+                        const container = document.getElementById('view-report') || document.body;
+                        el = document.createElement('div');
+                        el.id = id;
+                        if(className) el.className = className;
+                        container.prepend(el);
+                    }
+                    el.innerText = text;
+                }
+
+                ensureAndSet('rp-info', `${p.age}岁 / ${p.gender === 'female' ? '女性' : '男性'}`, 'font-bold text-slate-700 text-lg');
                 const jobMap = {tech:'理工/技术', art:'艺术/创意', humanity:'社科/教育', biz:'商业/管理'};
-                document.getElementById('rp-job').innerText = jobMap[p.job] || '其他';
-                document.getElementById('rp-sensory').innerText = p.sensory === 'high' ? '高敏感' : '普通';
-                document.getElementById('rp-social').innerText = p.social === 'crash' ? '易耗竭' : '稳定';
+                ensureAndSet('rp-job', jobMap[p.job] || '其他', 'font-bold text-slate-700 text-lg');
+                ensureAndSet('rp-sensory', p.sensory === 'high' ? '高敏感' : '普通', 'font-bold text-slate-700 text-lg');
+                ensureAndSet('rp-social', p.social === 'crash' ? '易耗竭' : '稳定', 'font-bold text-slate-700 text-lg');
 
-                // 填充分数
-                document.getElementById('rp-score-aq').innerText = s.aq;
-                document.getElementById('rp-score-raads').innerText = s.raads;
-                document.getElementById('rp-score-catq').innerText = s.catq;
-                document.getElementById('rp-score-eq').innerText = s.eq;
-                document.getElementById('rp-score-sq').innerText = s.sq;
+                this.fillCard('aq', s.aq, 50, s.aq > 32 ? 'high' : s.aq > 26 ? 'mid' : 'low');
+                this.fillCard('raads', s.raads, 240, s.raads > 65 ? 'high' : 'low');
+                this.fillCard('catq', s.catq, 125, s.catq > 72 ? 'high' : 'low'); // Adjusted Max and Threshold
+                this.fillCard('eq', s.eq, 80, 'neutral');
+                this.fillCard('sq', s.sq, 80, 'neutral');
 
-                // 生成文本
                 this.genAQ(s.aq, p);
                 this.genRAADS(s.raads, p);
                 this.genCATQ(s.catq, p);
@@ -626,146 +694,295 @@
                 this.genSynthesis(s, p);
             },
 
+            fillCard(id, score, max, level) {
+                const el = document.getElementById(`rp-score-${id}`);
+                el.innerText = score;
+                if(level === 'high') el.className = "text-4xl font-bold text-rose-600";
+                else if(level === 'mid') el.className = "text-4xl font-bold text-amber-500";
+                else el.className = `text-4xl font-bold text-slate-600`;
+            },
+
             calcScore(id) {
                 const ans = this.state.answers[id];
                 const qs = db[id].questions;
                 let score = 0;
 
-                if(id === 'aq' || id === 'eq' || id === 'sq') {
-                    // Likert 4: 1-4. 
-                    // r=0: 1,2 => 1分. r=1: 3,4 => 1分.
-                    ans.forEach((a, i) => {
+                if(['aq','eq','sq'].includes(id)) {
+                    // 5-point scale: val is 0, 0, 0.5, 1, 1
+                    ans.forEach((val, i) => {
                         const r = qs[i].r;
-                        if(r === 0 && (a === 1 || a === 2)) score++;
-                        if(r === 1 && (a === 3 || a === 4)) score++;
+                        if (r === 0) score += val; 
+                        else {
+                            if(val === 1) score += 0;
+                            else if(val === 0) score += 1;
+                            else score += 0.5;
+                        }
                     });
                 } else if(id === 'raads') {
-                    // 3,2,1,0. 
-                    // r=0: sum value. r=1: 3-value. (Assuming r=1 is reverse trait)
+                    // 3,2,1,0.5,0. r=0: 正向; r=1: 反向(3-a)
                     ans.forEach((a, i) => {
                         let val = a;
-                        if(qs[i].r === 1) val = 3 - a; // Reverse logic if needed, though most RAADS are forward
+                        if(qs[i].r === 1) val = 3 - a;
                         score += val;
                     });
                 } else if(id === 'catq') {
-                    // 1-7.
-                    // r=0: sum value. r=1: 8-value.
+                    // 1-5 scale. r=0: val. r=1: 6-val.
                     ans.forEach((a, i) => {
                         let val = a;
-                        if(qs[i].r === 1) val = 8 - a;
+                        if(qs[i].r === 1) val = 6 - a;
                         score += val;
                     });
                 }
                 return score;
             },
 
-            // --- 文本生成器 (每段 > 300字) ---
+            // --- 深度文本生成器 ---
             
             genAQ(score, p) {
-                let text = `
-                    <p class="font-bold text-brand-700 mb-2">得分解析：${score} / 50 （显著阈值：32+）</p>
-                    <p>AQ（自闭症谱系商数）测量的是您在社交技能、注意力转换、细节关注、沟通和想象力这五个核心维度上的认知偏好。您的得分 ${score} ${score > 32 ? '位于较高区间，表明您具有显著的谱系特质' : (score > 26 ? '位于中等区间，表明您具有部分谱系特征' : '位于平均区间，表明您整体接近典型人群')}。</p>
-                    <p class="mt-3 font-bold text-slate-700">生活与工作映射：</p>
-                    <p>在日常生活中，AQ的高分往往对应着一种“单通道”的注意力模式。您可能发现自己一旦专注于某项任务（如${p.job==='tech'?'编程调试':'创作设计'}），就很难被外界打断，突发的任务切换会引发强烈的不适感。这种“注意力惯性”是深度工作的基石，但也可能导致您忽略周围环境的变化或他人的情感需求。</p>
-                    <p class="mt-3 font-bold text-slate-700">心理学机制解读：</p>
-                    <p>从认知心理学角度看，这反映了“局部优先处理”（Local Processing Bias）的倾向。您的大脑更擅长处理细节、模式和系统，而不是整体的、模糊的社交语境。如果您觉得社交寒暄（Small Talk）毫无意义且令人疲惫，这并非因为您冷漠，而是因为您的大脑在过滤这些缺乏信息增量的“噪音”信号。了解这一点，可以帮助您接纳自己的社交偏好，不再强迫自己进行无效的社交表演。</p>
-                `;
-                document.getElementById('rp-text-aq').innerHTML = text;
+                let t = "";
+                if (score > 31) {
+                    t = `<p class="font-bold text-rose-700 mb-2">得分透视：${score} / 50（高概率谱系特质）</p>
+                         <p>您的AQ得分显著高于平均水平。这表明您的认知风格具有强烈的独特性。AQ不仅仅是一个分数，它反映了您大脑处理信息的底层逻辑：一种<strong>“单通道、高聚焦”</strong>的注意力模式。</p>
+                         <p class="mt-4"><strong>内在运作机制：</strong></p>
+                         <p>认知心理学中的“单一注意力假说”可以很好地解释您的体验。您的大脑就像一道聚光灯，当您专注于感兴趣的事物时，光束极其强烈，周围的一切（背景噪音、他人的呼唤、时间的流逝）都会被自动过滤。这种深度沉浸感是您创造力和洞察力的源泉，但代价是“注意力切换”的高昂成本。当被突发事件打断时，您感到的不仅仅是不悦，而是一种生理上的冲击和混乱。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>作为一名${p.job}，这种特质可能是双刃剑。在需要深度钻研的场景中，您能发现别人忽略的细节，展现出惊人的专业度。但在需要快速多任务处理或频繁社交切换的场合，您可能会感到大脑过载。您对细节的敏锐捕捉可能让您在审视工作时如鱼得水，但也可能让您对环境中的微小瑕疵（如不对称的摆设、细微的噪音）感到难以忍受。</p>`;
+                } else if (score >= 21) {
+                    t = `<p class="font-bold text-amber-600 mb-2">得分透视：${score} / 50（临界/广泛表型特质）</p>
+                         <p>您的得分处于中间地带，这是一种被称为“广泛认知表型”的特质。这并不意味着您一定符合某种诊断标准，而是提示您具备许多谱系人群的思维优势，同时也面临着类似的轻微挑战。</p>
+                         <p class="mt-4"><strong>内在运作机制：</strong></p>
+                         <p>您的大脑可能在“系统化”和“共情化”之间摇摆。您能够理解社交规则，但这往往需要消耗一定的认知资源，而不是像呼吸一样自然。您可能拥有一套自己构建的逻辑体系来应对世界的复杂性，当事情按照预期的逻辑发展时，您会感到安全和舒适；反之，无序和混乱会快速消耗您的心理能量。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>在生活中，您可能被评价为“有点个性”或“做事认真”。您可能在大多数社交场合表现得体，但在长时间的聚会或毫无目的的闲聊后，会感到一种深深的疲惫感。您对秩序的偏好（${p.routine}）是您调节情绪的重要工具，保留一些固定的习惯对维持您的心理平衡至关重要。</p>`;
+                } else {
+                    t = `<p class="font-bold text-emerald-600 mb-2">得分透视：${score} / 50（非典型/神经典型特质）</p>
+                         <p>您的得分显示您的认知模式接近大多数神经典型人群。这意味着您的大脑在处理社交信号、转换注意力和整合整体信息方面具有较高的灵活性。</p>
+                         <p class="mt-4"><strong>内在运作机制：</strong></p>
+                         <p>您可能拥有一种“多通道”的注意力分配机制，能够同时关注多个信息源而不易感到过载。社交直觉对您来说可能是一种较为本能的反应，您不需要刻意分析就能读懂当下的氛围。这种灵活性让您在处理人际关系和突发状况时更加游刃有余。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>如果在生活中您仍感到某些社交困难，这可能更多源于性格因素（如内向、高敏感）或环境压力，而非自闭症核心认知障碍。您可以尝试区分“不喜欢社交”和“不懂社交”的区别，前者是个人偏好，后者是能力差异。您的挑战可能在于如何在繁忙的生活中找到属于自己的节奏。</p>`;
+                }
+                document.getElementById('rp-text-aq').innerHTML = t;
             },
 
             genRAADS(score, p) {
-                let text = `
-                    <p class="font-bold text-violet-700 mb-2">得分解析：${score} / 240 （临床阈值：65+）</p>
-                    <p>RAADS-R 是针对成人设计的深度评估工具，涵盖了感官运动、社交亲缘、语言及局限兴趣四个维度。您的得分 ${score} ${score > 65 ? '显著高于临界值，具有高度的参考意义' : '低于典型临界值，但在某些子维度上可能仍有体现'}。与AQ不同，RAADS更侧重于主观的困扰感和感官体验。</p>
-                    <p class="mt-3 font-bold text-slate-700">感官世界与内在体验：</p>
-                    <p>结合您在背景调查中提到的“${p.sensory==='high'?'重度感官过载':'感官敏感'}”，RAADS的结果进一步证实了您的神经系统对环境刺激的处理方式与众不同。普通人能自动过滤的背景噪音（如电流声、装修声、人群嘈杂声），对您来说可能像警报一样刺耳且无法关闭。这种长期的生理性压力是导致您在社交场合感到精疲力竭（Social Burnout）的根本原因之一。</p>
-                    <p class="mt-3 font-bold text-slate-700">童年回溯的意义：</p>
-                    <p>RAADS-R 特别强调“童年是否也如此”。如果您发现许多特质从童年持续至今，这强烈支持了神经发育差异（如ASD）的可能性，而非单纯的后天焦虑或抑郁。这表明您的特质是您大脑底层的“操作系统”，而不是一种需要被治愈的“疾病”。理解这一点，是自我接纳的关键一步。</p>
-                `;
-                document.getElementById('rp-text-raads').innerHTML = text;
+                let t = "";
+                if (score > 70) {
+                    t = `<p class="font-bold text-purple-700 mb-2">得分透视：${score} / 240（显著特质倾向）</p>
+                         <p>RAADS-R 的高分揭示了一个更为隐秘的内在世界。与主要关注行为的量表不同，这里的高分反映了您神经系统底层的独特性——特别是在感官处理和发育轨迹上。</p>
+                         <p class="mt-4"><strong>心理/生理机制：</strong></p>
+                         <p>结合您报告的“${p.sensory==='high'?'重度感官过载':'感官敏感'}”，这证实了您的感觉门控机制与众不同。普通人大脑会自动过滤背景噪音（如冰箱的电流声、远处的人声），但对您而言，这些刺激可能像持续的警报一样直接冲击您的意识。这种生理性的“信息过载”是导致您焦虑和社交回避的根本原因之一——您不是在躲避人，而是在躲避过量的信息流。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>RAADS-R 特别强调“童年是否也如此”。如果您发现许多特质（如对特定质地的厌恶、对他人的误解）从童年持续至今，这表明这是一种先天的神经特质。您可能在成年后学会了用理智去压抑这些本能（比如强忍着噪音工作），但这种压抑本身就在持续消耗您的能量条。承认并尊重您的感官需求（比如戴降噪耳机）不是娇气，而是必要的自我照护。</p>`;
+                } else if (score >= 60) {
+                    t = `<p class="font-bold text-purple-600 mb-2">得分透视：${score} / 240（临界范围）</p>
+                         <p>您的得分位于临界区间，这通常意味着您可能具备某些显著的感知特质，但在其他方面已经发展出了良好的适应机制。</p>
+                         <p class="mt-4"><strong>心理/生理机制：</strong></p>
+                         <p>您可能拥有一种“代偿性”的大脑。虽然底层的感知系统可能比常人更敏感，但您强大的前额叶（负责逻辑和控制）帮助您管理了这些冲动。您可能在童年时期感到自己与众不同，但随着成长，您通过观察和学习，建立了一套属于自己的“生存算法”。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>这种适应虽然让您看起来功能良好，但往往伴随着隐性的心理成本。您可能经常感到莫名其妙的疲惫，或者在压力大时出现“退行”现象（比如突然变得无法忍受某种声音）。这提醒您需要关注自己的压力阈值，不要让代偿机制长期超负荷运转。</p>`;
+                } else {
+                    t = `<p class="font-bold text-slate-600 mb-2">得分透视：${score} / 240（未见显著特征）</p>
+                         <p>在此量表中，您并未报告显著的感官运动差异或社交理解障碍。这表明您的基础神经发育轨迹可能符合典型模式。</p>
+                         <p class="mt-4"><strong>心理/生理机制：</strong></p>
+                         <p>您的感官系统可能具有良好的过滤功能，能够有效屏蔽无关刺激，保护大脑不过载。在社交理解方面，您可能能够直观地理解他人的意图和潜台词，而不需要进行复杂的逻辑推演。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>如果您在AQ或其他量表中得分较高，但在RAADS中得分低，这可能意味着您的特质更多停留在“思维偏好”层面（比如喜欢系统化），而没有深层的感官痛苦或社交认知缺陷。这是一种非常有利的组合，让您既能享受专注的乐趣，又能免受感官过载的困扰。</p>`;
+                }
+                document.getElementById('rp-text-raads').innerHTML = t;
             },
 
             genCATQ(score, p) {
-                let text = `
-                    <p class="font-bold text-sun-700 mb-2">得分解析：${score} / 175 （高伪装参考值：100+）</p>
-                    <p>CAT-Q 专门用于衡量“社交伪装”（Camouflaging）的程度，即为了融入社会而有意识或无意识地隐藏真实特质。您的得分 ${score} ${score > 100 ? '非常高，表明您正在承受巨大的伪装负荷' : '处于平均或较低水平，表明您的伪装程度适中'}。对于${p.gender==='female'?'女性':p.gender==='nonbinary'?'非二元性别':'高功能'}人士来说，高伪装往往是导致漏诊的主要原因。</p>
-                    <p class="mt-3 font-bold text-slate-700">面具背后的代价：</p>
-                    <p>高分意味着社交对您来说不仅仅是互动，更是一场精密的“表演”。您可能在对话中时刻监控自己的表情、强迫眼神接触、预演脚本，甚至抑制身体的自然律动（Stimming）。这种高强度的认知监控（Cognitive Monitoring）会消耗大量的前额叶资源。</p>
-                    <p class="mt-3 font-bold text-slate-700">心理调适建议：</p>
-                    <p>长期的伪装会导致“身份扩散”——即分不清哪个是真实的自己，哪个是表演出来的角色。更严重的是，它直接关联到您报告的“${p.social}”状态。建议您尝试“战略性卸下面具”：在安全的环境（如家、亲密朋友面前）允许自己做回真实的自己，允许自己不看对方眼睛，允许自己沉默。这不是退步，而是神经系统的自我修复。</p>
-                `;
-                document.getElementById('rp-text-catq').innerHTML = text;
+                let t = "";
+                // Adjusted thresholds for 1-5 scale (Max 125). 72 is approx 57%.
+                if (score > 72) {
+                    t = `<p class="font-bold text-orange-700 mb-2">得分透视：${score} / 125（高负荷伪装）</p>
+                         <p>这是一个极具揭示性的分数。它表明“伪装”已经成为您生存的常态。这不仅是一种社交策略，更是一种根深蒂固的防御机制。</p>
+                         <p class="mt-4"><strong>心理/生理机制：</strong></p>
+                         <p>伪装是一种高强度的认知劳动。您的大脑在社交时可能在同时运行两个进程：一个负责处理对话内容，另一个负责监控自己的表现（“我有在看他的眼睛吗？”“这个表情合适吗？”）。这种持续的自我监控会极快地消耗葡萄糖，导致前额叶功能的暂时性衰竭。这就是为什么您会感到“${p.social==='crash'?'社交耗竭':'极度疲惫'}”——这实际上是一种认知资源枯竭。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>作为${p.gender==='female'?'女性':p.gender==='nonbinary'?'非二元性别':'高功能'}探索者，这种伪装往往更加完美且难以被察觉。您可能被视为“社交达人”或“完美员工”，但内心却感到深深的疏离和冒充感。长期的伪装可能导致您忘记了自己原本的喜好和反应。试着在独处时观察自己：当没有人在看时，您真正想做的动作是什么？您真正想发出的声音是什么？找回这些碎片，是重建自我认同的第一步。</p>`;
+                } else if (score >= 55) { // Approx 44%
+                    t = `<p class="font-bold text-orange-600 mb-2">得分透视：${score} / 125（中等程度伪装）</p>
+                         <p>您在特定情境下会使用伪装策略，但这可能是有意识的选择，而非无意识的生存本能。</p>
+                         <p class="mt-4"><strong>心理/生理机制：</strong></p>
+                         <p>每个人在社交中都会戴面具，但您的得分提示这种面具可能比常人更厚重一些。您可能在职场中保持着高度的职业化形象（抑制个性、模仿他人），但在亲密关系中能相对放松。这种“切换”本身也是耗能的。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>留意那些让您觉得“演得很累”的时刻。这通常是身体在发出信号，告诉您当下的环境与您的真实特质不兼容。您可以尝试微小的“去伪装”实验：比如在开会时允许自己涂鸦（如果这有助于思考），或者坦诚地告诉朋友“我今天社交能量低，想早点回家”。</p>`;
+                } else {
+                    t = `<p class="font-bold text-slate-600 mb-2">得分透视：${score} / 125（低伪装/真实展示）</p>
+                         <p>您的伪装程度较低。这可能意味着您并不具备需要刻意掩饰的特质，或者您非常幸运地处于一个高度包容的环境中。</p>
+                         <p class="mt-4"><strong>心理/生理机制：</strong></p>
+                         <p>低伪装得分通常与较高的心理健康水平相关，因为您的内在体验与外在表现是一致的。您不需要花费额外的能量来压抑自我。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>这种真实性是您宝贵的资产。如果您在其他量表中得分较高（如AQ高），但CAT-Q低，这说明您虽然独特，但您接纳了自己的独特。这种“我就是我”的态度能为您吸引到真正理解您的朋友和伙伴。</p>`;
+                }
+                document.getElementById('rp-text-catq').innerHTML = t;
             },
 
             genEQ(score, p) {
-                let text = `
-                    <p class="font-bold text-rose-700 mb-2">得分解析：${score} / 80</p>
-                    <p>EQ（共情商数）主要评估情感共鸣和认知共情能力。${score < 30 ? '您的得分较低，但这并不意味着您缺乏感情。' : '您的得分处于平均或较高水平。'} 在多样性领域，我们区分“情感共情”（感受到他人的情绪）和“认知共情”（通过面部线索推测意图）。</p>
-                    <p class="mt-3 font-bold text-slate-700">双重共情问题：</p>
-                    <p>低EQ得分往往反映的是“认知共情”的差异。您可能非常在乎他人，但难以通过非语言线索（如微妙的表情变化、语气暗示）来捕捉对方的需求。这常被误解为冷漠，实则是由于您的“输入频道”与典型人群不同。这就是著名的“双重共情问题”：不仅仅是您难以理解他人，他人也难以理解您。</p>
-                    <p class="mt-3 font-bold text-slate-700">沟通策略：</p>
-                    <p>建议您采用更直接的沟通方式。与其费力猜测潜台词，不如坦诚地告诉亲友：“我可能无法通过表情读懂你的情绪，如果你需要支持，请直接告诉我。”这能有效减少误解和焦虑。</p>
-                `;
-                document.getElementById('rp-text-eq').innerHTML = text;
+                let t = "";
+                if (score < 25) {
+                    t = `<p class="font-bold text-rose-700">共情偏好分析：偏向逻辑处理 (<25)</p>
+                         <p class="mt-4"><strong>心理机制：双重共情问题</strong></p>
+                         <p>低得分绝不代表“冷漠”或“缺乏感情”。这通常反映了神经多样性群体在<strong>“认知共情”</strong>（即直觉读取他人意图）上的差异。研究表明，当两个神经多样性人士交流时，这种沟通障碍往往会消失。这说明问题不在于您的能力缺失，而在于您与大多数人的“通讯协议”不兼容。您可能拥有深厚的<strong>“情感共情”</strong>——当您明确知道他人受苦时，您会感到极度的难过，甚至比常人更强烈。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>您可能更依赖明确的语言沟通，而非眼神暗示或语气变化。在人际交往中，您可能经常因为听不懂“弦外之音”而感到困惑或焦虑。建议采用“显性沟通”策略：与其费力猜测，不如坦诚告诉亲友“我可能无法通过表情读懂你的情绪，如果你需要支持，请直接告诉我，我会全力以赴。”</p>`;
+                } else if (score < 35) {
+                    t = `<p class="font-bold text-rose-600">共情偏好分析：平衡型 (25-35)</p>
+                         <p class="mt-4"><strong>内在运作机制：</strong></p>
+                         <p>您在理解他人情绪和处理逻辑信息之间保持着一种动态平衡。您能够处理大多数日常的社交线索，但在面对极其复杂或充满潜台词的情感博弈时，可能会感到需要更多的认知资源来解码。这种平衡让您既能保持一定的客观距离，又不失对他人的关怀。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>您可能是朋友中的“理智倾听者”。当别人情绪失控时，您既能给予安慰，又能提供解决问题的视角。您的挑战在于，当面对强烈的情感冲突时，您可能会本能地退回到逻辑分析的避风港中，这有时会被误解为“不够投入”。</p>`;
+                } else {
+                    t = `<p class="font-bold text-rose-500">共情偏好分析：高敏感型 (>35)</p>
+                         <p class="mt-4"><strong>内在运作机制：</strong></p>
+                         <p>您对他人的情绪状态有着雷达般的敏锐度。如果您的AQ/RAADS分也高，这可能是一种特殊的<strong>“过度共情”</strong>。您不仅能读懂情绪，甚至会不由自主地“吸收”周围人的焦虑或悲伤。或者，这代表您通过后天的高强度学习，建立了一个庞大的“社交数据库”，用智力完美模拟了直觉共情。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>这种高敏感度让您成为极好的倾听者和观察者，但也容易导致“情感疲劳”。您需要特别注意设立“情绪边界”，学会区分“我的情绪”和“他人的情绪”，防止因过度承载他人的痛苦而耗尽自己。</p>`;
+                }
+                document.getElementById('rp-text-eq').innerHTML = t;
             },
 
             genSQ(score, p) {
-                let text = `
-                    <p class="font-bold text-mint-700 mb-2">得分解析：${score} / 80</p>
-                    <p>SQ（系统化商数）评估的是您对规则、模式和系统的驱动力。您的得分 ${score} ${score > 40 ? '非常高，这是典型的“系统化大脑”特征' : '处于中等水平'}。系统化是人类认知的两种主要模式之一，也是许多科学家、工程师和艺术家的核心天赋。</p>
-                    <p class="mt-3 font-bold text-slate-700">系统化思维的优势：</p>
-                    <p>作为一名${p.job}领域的从业者，这种特质是您的核心竞争力。您对逻辑一致性、数据精确性和结构完整性有着近乎本能的追求。当面对混乱的信息时，您的大脑会自动寻找规律并建立模型。这使您在处理客观事物（如代码、乐理、分类学）时能获得深层的愉悦感（Flow）。</p>
-                    <p class="mt-3 font-bold text-slate-700">平衡与挑战：</p>
-                    <p>然而，高度系统化的大脑往往难以容忍“不可预测性”。人际关系和情感互动恰恰充满了不可预测的变数，这可能是您感到社交焦虑的根源——因为人是无法被完全系统化的。理解这一点，可以帮助您原谅自己在复杂人际局势中的不知所措，并将精力集中在您擅长的结构化领域。</p>
-                `;
-                document.getElementById('rp-text-sq').innerHTML = text;
+                let t = "";
+                if (score > 35) {
+                    t = `<p class="font-bold text-teal-700">系统化思维：极强 (>35)</p>
+                         <p class="mt-4"><strong>心理机制：系统化大脑</strong></p>
+                         <p>您拥有典型的大脑“系统化”优势。您的思维由对<strong>规律</strong>（输入-操作-输出）的渴望而驱动。面对混乱的信息，您的本能反应是分类、分析和寻找模式。这种驱动力不仅仅体现在机械或数学上，也可能体现在对音乐规律、历史年表、植物分类甚至烹饪配方的痴迷中。当事物符合逻辑闭环时，您会获得深层的多巴胺奖赏。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>作为${p.job}，这是您的核心天赋。您能看到别人看不到的结构和漏洞。然而，人际关系往往是无序、模糊且不可预测的，这可能是您感到社交挫败的根源——因为人是无法被完全系统化的变量。试着接受“人际关系的不确定性”本身也是一种系统特性，或者将社交礼仪本身视为一套复杂的规则系统来研究，这可能让您感到更可控。</p>`;
+                } else if (score > 25) {
+                    t = `<p class="font-bold text-teal-600">系统化思维：中等 (25-35)</p>
+                         <p class="mt-4"><strong>内在运作机制：</strong></p>
+                         <p>您具备良好的逻辑分析能力，但这种追求没有达到强迫或排他的程度。您能够欣赏结构之美（如整齐的排列、严谨的论证），也能容忍生活中的一定程度的混乱和模糊。您的大脑可以在“关注事实”和“关注感受”之间切换。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>这种灵活性使您适合从事既需要条理又需要一定变通性的工作。利用您的逻辑能力来规划生活（如制定旅行攻略、管理财务），但保留一定的弹性空间给突发奇想，这将是您最舒适的生活状态。</p>`;
+                } else {
+                    t = `<p class="font-bold text-teal-500">系统化思维：偏低 (<25)</p>
+                         <p class="mt-4"><strong>内在运作机制：</strong></p>
+                         <p>您的思维可能更偏向于整体性、关联性和情感驱动，而非线性的逻辑推演。您可能更关注“人”和“感受”，而不是“物”和“机制”。您可能对技术细节、机械原理或抽象的规则体系缺乏本能的兴趣，而更擅长捕捉氛围、色彩或情感流动。</p>
+                         <p class="mt-4"><strong>生活映射：</strong></p>
+                         <p>不要强迫自己去适应极度刻板或机械化的环境，那会扼杀您的活力。您的优势在于人际连接、艺术感知或直觉判断。在处理需要高度系统化的任务时（如复杂的表格、编程），寻找工具辅助或寻求合作伙伴是明智的选择。</p>`;
+                }
+                document.getElementById('rp-text-sq').innerHTML = t;
             },
 
             genSynthesis(s, p) {
-                // 计算系统化-共情差异
-                const brainType = s.sq > s.eq ? "系统化主导型 (Type S)" : (s.sq < s.eq ? "共情主导型 (Type E)" : "平衡型 (Type B)");
+                let title = "", content = "";
                 
-                let text = `
-                    <div class="bg-slate-50 p-6 rounded-2xl border-l-4 border-slate-700 mb-6">
-                        <h4 class="font-bold text-slate-800 text-lg mb-2">🔬 核心个人画像：${brainType}</h4>
-                        <p>综合AQ（${s.aq}）、RAADS（${s.raads}）与CAT-Q（${s.catq}）的数据，您呈现出${s.raads > 65 ? '<strong>典型多样性特征（Neurodivergent Traits）</strong>' : '<strong>广泛自闭症表型（BAP）或高敏感特征</strong>'}。${s.catq > 100 ? '特别值得注意的是极高的伪装分数，提示您属于<strong>“隐性/高功能”</strong>群体。' : '伪装分数相对较低，表明您的特质表现较为外显或您处于较包容的环境中。'}</p>
-                    </div>
+                // 组合逻辑判断
+                const highAQ = s.aq > 31;
+                const highRAADS = s.raads > 70;
+                const highMask = s.catq > 72; // Adjusted threshold for 1-5 scale
+                const highSensory = p.sensory === 'high';
+                
+                // 1. 核心画像生成
+                if (highAQ && highRAADS) {
+                    title = "显性神经认知特质 (Classic Profile)";
+                    content = `您的测评数据在AQ（认知模式）和RAADS（感官体验）上呈现高度一致性，强烈指向典型的神经多样性特质。这表明您的特质是全方位的：从底层的感官过滤（如对声音、光线的敏感）到顶层的思维方式（如对细节的极致关注、对逻辑的偏好）。这不是一种“症状”，而是一种独特的操作系统（OS）。您的挑战主要来自于这个为神经典型者设计的世界与您操作系统的不兼容。`;
+                } else if (!highAQ && highRAADS && highMask) {
+                    title = "隐性/高伪装特质 (Masked/Internalized Profile)";
+                    content = `这是一个极具深度的特质组合，常见于女性或高认知能力的探索者。虽然您的AQ分数不高（可能源于您优秀的社会模仿能力，学会了“如何表现得像大家一样”），但RAADS揭示了您内在真实的神经差异，而极高的CAT-Q分数解释了这两者之间的巨大落差——您正在通过支付高昂的心理成本来“通过”常人标准。您可能在外界看来游刃有余，但内心却常感到精疲力竭，这种“功能性”是建立在自我压抑基础上的。`;
+                } else if (s.aq > 25 || s.raads > 60) {
+                    title = "广泛认知表型 (Broad Phenotype)";
+                    content = `您具备显著的谱系特质，例如对系统的热爱、对真理的执着或感官上的敏感，但这些特质可能并未达到全面影响生活的程度，或者您已经找到了非常适合您的生态位（Niche）。您可能属于“表型”人群，拥有谱系的思维优势（如专注、逻辑），但保留了足够的灵活性来应对日常挑战。`;
+                } else {
+                    title = "非典型/神经典型特征";
+                    content = `综合五维数据来看，您并未显示出显著的自闭症谱系认知模式。您报告的生活困扰可能更多源于高敏感特质（HSP）、职场倦怠、或是特定的焦虑情绪。您的思维方式可能更加整体化和直觉化，而非谱系特有的系统化和单通道模式。`;
+                }
 
-                    <h4 class="font-bold text-slate-800 text-lg mb-3">生活与职场深层洞察</h4>
-                    <p>作为一名${p.job}，您的<strong>系统化思维（SQ=${s.sq}）</strong>是您在专业领域如鱼得水的引擎。您对秩序和逻辑的渴望（${p.routine}）保护了您免受混乱的侵扰，但也让您在面对突发变故时显得脆弱。这种“单通道注意力”解释了为什么您能进行深度的创造或分析，却在多任务处理或开放式办公环境中感到${p.sensory==='high'?'极度焦虑':'不适'}。</p>
-                    
-                    <p class="mt-4">在社交领域，您的挑战并非由于缺乏意愿，而是由于<strong>感官过载</strong>与<strong>认知计算成本</strong>过高。您报告的“${p.social}”状态，实际上是大脑在经历高强度运算（伪装、解码潜台词、抑制感官冲动）后的宕机保护。您不是“懒得社交”，而是“社交电池容量”与常人不同。</p>
-
-                    <h4 class="font-bold text-slate-800 text-lg mt-6 mb-3">心理学支持建议</h4>
-                    <ul class="list-none space-y-4">
+                // 2. 动态建议生成
+                let adviceItems = [];
+                
+                // 基于感官
+                if (highSensory || s.raads > 70) {
+                    adviceItems.push(`
                         <li class="flex gap-3">
                             <span class="text-2xl">🛡️</span>
                             <div>
-                                <strong class="text-slate-700">建立感官护盾：</strong>
-                                <p class="text-sm mt-1">既然您的感官敏感度为${p.sensory}，请正视这是生理需求而非矫情。在工作中主动使用降噪耳机，调整屏幕亮度，或使用重力毯。为您的大脑减少底噪，能直接提升情绪稳定性。</p>
+                                <strong class="text-slate-900">建立感官护盾 (Sensory Shield)：</strong>
+                                <p class="text-sm mt-1">既然您的感官敏感度较高，请正视这是生理需求而非矫情。在工作中主动使用降噪耳机，调整屏幕亮度，或穿着舒适的衣物。这不仅是舒适问题，更是为了降低大脑的背景负载，释放更多的认知资源用于思考。</p>
                             </div>
                         </li>
+                    `);
+                } else {
+                    adviceItems.push(`
                         <li class="flex gap-3">
-                            <span class="text-2xl">🔋</span>
+                            <span class="text-2xl">🌿</span>
                             <div>
-                                <strong class="text-slate-700">接纳“特殊兴趣”作为疗愈：</strong>
-                                <p class="text-sm mt-1">不要压抑您的深度爱好。研究表明，沉浸在特殊兴趣（Special Interests）中是谱系人群恢复多巴胺、缓解焦虑最有效的方式。这是您的避风港。</p>
+                                <strong class="text-slate-900">优化环境输入：</strong>
+                                <p class="text-sm mt-1">虽然您的感官困扰不显著，但优化环境仍能提升效率。尝试寻找更符合您专注节奏的环境，减少不必要的打扰，保护您的心流体验。</p>
                             </div>
                         </li>
+                    `);
+                }
+
+                // 基于伪装
+                if (highMask) {
+                    adviceItems.push(`
                         <li class="flex gap-3">
-                            <span class="text-2xl">🤝</span>
+                            <span class="text-2xl">🎭</span>
                             <div>
-                                <strong class="text-slate-700">寻找“个人部落”：</strong>
-                                <p class="text-sm mt-1">鉴于您的CAT-Q分数，您可能长期感到孤独。寻找其他的多样性人士（Neurodivergent People）进行交流，您会发现无需解释、无需伪装的交流是多么轻松。这种归属感是治愈“异类感”的良药。</p>
+                                <strong class="text-slate-900">战略性“去伪装” (Unmasking)：</strong>
+                                <p class="text-sm mt-1">CAT-Q高分提示您背负了沉重的面具。尝试在安全的关系中（如与宠物、密友）放下防御：允许自己不进行眼神接触，允许自己重复某个动作来解压。每一次真实的表达，都是对神经系统的疗愈。</p>
                             </div>
                         </li>
+                    `);
+                } else {
+                    adviceItems.push(`
+                        <li class="flex gap-3">
+                            <span class="text-2xl">💎</span>
+                            <div>
+                                <strong class="text-slate-900">保持真实性 (Authenticity)：</strong>
+                                <p class="text-sm mt-1">您的伪装分数较低，这是一种宝贵的品质。继续保持这种真实性，它能帮助您筛选出真正欣赏您的朋友和合作伙伴，建立深度的人际连接。</p>
+                            </div>
+                        </li>
+                    `);
+                }
+
+                // 基于社交/职业 (通用)
+                adviceItems.push(`
+                    <li class="flex gap-3">
+                        <span class="text-2xl">🔋</span>
+                        <div>
+                            <strong class="text-slate-900">接纳“特殊兴趣”作为疗愈：</strong>
+                            <p class="text-sm mt-1">不要压抑您的深度爱好。研究表明，沉浸在您热爱的领域（无论是代码、艺术还是收集）中，是神经多样性人群恢复多巴胺、缓解焦虑最有效的方式。这是您的避风港，而非“浪费时间”。</p>
+                        </div>
+                    </li>
+                `);
+
+                adviceItems.push(`
+                    <li class="flex gap-3">
+                        <span class="text-2xl">🤝</span>
+                        <div>
+                            <strong class="text-slate-900">寻找“同频部落”：</strong>
+                            <p class="text-sm mt-1">无论结果如何，寻找与您思维频率相似的人（Neurodivergent People）进行交流。您会发现无需解释、无需伪装的交流是多么轻松。这种归属感是治愈“异类感”的良药。</p>
+                        </div>
+                    </li>
+                `);
+
+                let html = `
+                    <div class="bg-slate-50 p-6 rounded-2xl border-l-4 border-slate-700 mb-6">
+                        <h4 class="font-bold text-slate-800 text-lg mb-2">🔬 核心画像：${title}</h4>
+                        <p>${content}</p>
+                    </div>
+
+                    <h4 class="font-bold text-slate-800 text-lg mb-3">生活与职场深度洞察</h4>
+                    <p>作为一名${p.job}领域的探索者，您的<strong>系统化思维（SQ=${s.sq}）</strong>是您在专业领域如鱼得水的引擎。您对逻辑和结构的渴望保护了您免受混乱的侵扰。</p>
+                    
+                    <p class="mt-4 text-slate-700">您报告的“${p.social}”社交能量模式，提示我们在能量管理上需要做出改变。对于高伪装或高敏感人群来说，社交往往不是休息，而是另一种形式的工作。请允许自己通过独处来“充电”。</p>
+
+                    <h4 class="font-bold text-slate-800 text-lg mt-6 mb-3">个性化支持建议</h4>
+                    <ul class="list-none space-y-4 text-slate-700">
+                        ${adviceItems.join('')}
                     </ul>
                     
                     <p class="mt-8 text-sm text-slate-400 italic text-center">
-                        *注：本报告基于自评量表生成，旨在提供深度自我觉察参考，不能替代医疗机构的正式诊断。您的特质是人类多样性光谱中独特且有价值的一部分。
+                        *注：本报告基于自评量表生成，旨在提供深度自我觉察参考，帮助您更好地理解自己的使用说明书。
                     </p>
                 `;
-                document.getElementById('report-synthesis').innerHTML = text;
+                document.getElementById('report-synthesis').innerHTML = html;
             }
         };
     </script>
